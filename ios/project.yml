@@ -1,0 +1,74 @@
+name: MIRA
+options:
+  bundleIdPrefix: com.mira
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "2.11.0"
+    CURRENT_PROJECT_VERSION: "19"
+targets:
+  MIRA:
+    type: application
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mira.adhd
+    sources:
+      - path: MIRA/Sources
+      - path: MIRA/WebAssets
+        type: folder
+    info:
+      path: MIRA/Info.plist
+    entitlements:
+      path: MIRA/MIRA.entitlements
+    dependencies:
+      - target: ShieldConfigurationExtension
+      - target: DeviceActivityMonitorExtension
+      - target: MiraWidgetExtension
+  ShieldConfigurationExtension:
+    type: app-extension
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mira.adhd.ShieldConfigurationExtension
+    sources:
+      - path: ShieldConfigurationExtension
+        excludes:
+          - "*.plist"
+          - "*.entitlements"
+    info:
+      path: ShieldConfigurationExtension/Info.plist
+    entitlements:
+      path: ShieldConfigurationExtension/ShieldConfiguration.entitlements
+  DeviceActivityMonitorExtension:
+    type: app-extension
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mira.adhd.DeviceActivityMonitorExtension
+    sources:
+      - path: DeviceActivityMonitorExtension
+        excludes:
+          - "*.plist"
+          - "*.entitlements"
+    info:
+      path: DeviceActivityMonitorExtension/Info.plist
+    entitlements:
+      path: DeviceActivityMonitorExtension/DeviceActivityMonitor.entitlements
+  MiraWidgetExtension:
+    type: app-extension
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mira.adhd.MiraWidgetExtension
+    sources:
+      - path: MiraWidgetExtension
+        excludes:
+          - "*.plist"
+          - "*.entitlements"
+    info:
+      path: MiraWidgetExtension/Info.plist
+    entitlements:
+      path: MiraWidgetExtension/MiraWidget.entitlements

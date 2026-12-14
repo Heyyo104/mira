@@ -1,0 +1,34 @@
+MİRA WEB SİTESİ + CANLI WEB SÜRÜMÜ — GITHUB PAGES KURULUM REHBERİ
+
+KLASÖR YAPISI:
+- index.html              -> Ana tanıtım sitesi (Bilgisayar/Android indirme, iPhone uyarısı, Web Sürümü, DEHB rehberi)
+- site-config.js          -> TÜM İNDİRME LİNKLERİ BU TEK DOSYADA!
+- site.css / site.js      -> Site tasarımı ve etkileşimler
+- privacy.html            -> Gizlilik Politikası sayfası
+- app/                    -> MİRA v1.9 Canlı Web Sürümü (kurulumsuz, çevrimdışı çalışır)
+- .nojekyll               -> GitHub Pages'te doğrudan statik yayın için
+
+1) GITHUB PAGES İLE ÜCRETSİZ YAYINLAMA (2 DAKİKA):
+   a. GitHub'da yeni bir Public depo (repository) oluştur (ör. "mira").
+   b. Bu klasörün İÇİNDEKİ tüm dosya ve klasörleri (index.html, site-config.js, app/ vb.)
+      deponun ana dizinine yükle (Upload files veya git push).
+   c. GitHub deposunda Settings -> Pages menüsüne gir.
+   d. Source: "Deploy from a branch", Branch: "main" ve "/ (root)" seçip Save de.
+   e. 1-2 dakika içinde siten şu adreste açılır:
+        https://KULLANICI_ADIN.github.io/mira/
+      Web sürümü ise doğrudan şu adreste çalışır:
+        https://KULLANICI_ADIN.github.io/mira/app/index.html
+
+2) İLERİDE BİLGİSAYAR (.exe) VE ANDROID (.apk) YÜKLEDİĞİNDE LİNKLERİ BAĞLAMA:
+   a. GitHub deponda sağdaki "Releases" -> "Create a new release" bölümünden
+      v1.9 etiketiyle Windows (.exe) ve Android (.apk) dosyalarını yükle.
+   b. Sadece `site-config.js` dosyasını açıp şu 3 satırı güncelle:
+        windowsDownloadUrl: "https://github.com/KULLANICI_ADIN/mira/releases/latest/download/MIRA_Kurulum.exe",
+        androidDownloadUrl: "https://github.com/KULLANICI_ADIN/mira/releases/latest/download/MIRA-v1.9.apk",
+        githubRepoUrl:      "https://github.com/KULLANICI_ADIN/mira",
+   c. İleride iPhone sürümü hazır olursa `iosAvailable: true` yapıp `iosDownloadUrl` alanını doldurman yeterli.
+
+3) BİLGİSAYARDA HEMEN ÖNİZLEMEK İÇİN:
+   Bu klasörde Terminal açıp şu komutu çalıştır:
+      python -m http.server 8080
+   Sonra tarayıcıda http://127.0.0.1:8080 adresini aç.

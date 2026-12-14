@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141418" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MİRA" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>MİRA — DEHB Günlük Destek</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <button class="avatar-btn" id="headerAvatarBtn" title="Profil" aria-label="Profil">
+        <span id="headerAvatarText">M</span>
+      </button>
+      <div class="greeting-box">
+        <div class="greeting-title" id="greetingTitle">Merhaba</div>
+        <div class="greeting-date" id="greetingDate">Bugün</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-circle-btn lang-pill-btn" id="headerLangBtn" title="Dil / Language" aria-label="Dil">
+          <span id="headerLangCode" data-no-i18n="1">TR</span>
+        </button>
+        <button class="icon-circle-btn" id="themeToggleBtn" title="Açık / Koyu Mod" aria-label="Tema değiştir">
+          <span id="themeToggleIcon">🌙</span>
+        </button>
+        <button class="icon-circle-btn mic-btn" id="voiceCaptureBtn" title="Tek dokunuşla konuş → göreve dönüşsün" aria-label="Sesli görev ekle">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="11" rx="3"/>
+            <path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/>
+          </svg>
+        </button>
+        <button class="icon-circle-btn" id="quickAddBtn" title="Hızlı görev veya fikir ekle" aria-label="Hızlı Ekle">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Reminder In-App Alert Banner -->
+    <div class="reminder-banner hidden" id="reminderBanner">
+      <div class="reminder-banner-text">
+        <strong id="reminderBannerTitle">Hatırlatıcı</strong>
+        <span id="reminderBannerBody"></span>
+      </div>
+      <div class="reminder-banner-actions">
+        <button class="dark-pill-btn sm" id="reminderBannerActionBtn">Tamam</button>
+        <button class="light-pill-btn sm" id="reminderBannerCloseBtn">✕</button>
+      </div>
+    </div>
+
+    <!-- Main Scroll Area -->
+    <main class="main-content">
+
+      <!-- TAB 1: HOME (Ana Ekran) -->
+      <section class="tab-view active" id="tab-home">
+        <div class="quick-utility-bar">
+          <button class="util-pill" id="homeLowBatteryBtn" type="button">
+            <span>🔋</span> <span id="homeLowBatteryText">Düşük Pil: Kapalı</span>
+          </button>
+          <button class="util-pill" id="openWidgetBtn" type="button">
+            <span>📌</span> <span>Mini Widget</span>
+          </button>
+        </div>
+
+        <!-- Lavender Hero Card -->
+        <div class="hero-card">
+          <div class="hero-left">
+            <h1 class="hero-title">Hızlı destek</h1>
+            <p class="hero-sub">Tek dokunuşla şu ana uygun küçük adım</p>
+            <div class="hero-quick-chips">
+              <button class="chip-white" data-quick-mode="starting">Başlayamıyorum</button>
+              <button class="chip-white" data-quick-mode="overwhelm">Bunalmış</button>
+              <button class="chip-white" data-quick-mode="sustaining">Dağıldım</button>
+              <button class="chip-white" data-quick-mode="crash">Çöküş</button>
+            </div>
+            <button class="hero-cta" id="openSupportSheetBtn">
+              Durumumu anlat
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 120 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="44" y="6" width="54" height="36" rx="18" transform="rotate(14 44 6)" fill="#FF9233"/>
+              <circle cx="71" cy="24" r="9" fill="#5D3714" fill-opacity="0.35"/>
+              <rect x="28" y="34" width="66" height="40" rx="20" transform="rotate(-12 28 34)" fill="#2F3B3A"/>
+              <rect x="44" y="54" width="58" height="36" rx="18" transform="rotate(8 44 54)" fill="#C9C5CE"/>
+              <circle cx="34" cy="90" r="22" fill="#FBE555"/>
+              <circle cx="34" cy="90" r="9" fill="#B59DF8"/>
+              <rect x="52" y="84" width="46" height="30" rx="15" transform="rotate(-10 52 84)" fill="#6C5A4E"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 7-Day Strip -->
+        <div class="week-strip" id="weekStrip" aria-label="Haftalık takvim"></div>
+
+        <!-- Section Title + Return to Today + Clean Slate -->
+        <div class="section-head">
+          <h2 id="homePlanHeading">Bugünün planı</h2>
+          <div class="head-pills">
+            <button class="text-pill-btn hidden" id="backToTodayBtn">Bugüne dön</button>
+            <button class="text-pill-btn clean-slate-btn" id="homeCleanSlateBtn" title="Birikmiş işleri silmeden Bekleme Odasına al">✨ Temiz Sayfa</button>
+            <button class="text-pill-btn" id="refreshPlanBtn">↻</button>
+          </div>
+        </div>
+
+        <!-- Gentle Overdue Notice -->
+        <div class="clean-slate-nudge hidden" id="cleanSlateNudge">
+          <span id="cleanSlateNudgeText">Birikmiş işler var. Suçluluk duymadan Bekleme Odasına alabiliriz.</span>
+          <button class="dark-pill-btn sm" id="nudgeCleanSlateBtn">Temizle</button>
+        </div>
+
+        <!-- Self-Tuning Adaptive Suggestion Banner (appears automatically when MIRA detects a pattern!) -->
+        <div class="adaptive-card hidden" id="homeAdaptiveCard">
+          <div>
+            <div class="adaptive-title" id="homeAdaptiveTitle"></div>
+            <div class="adaptive-reason" id="homeAdaptiveReason"></div>
+          </div>
+          <div class="adaptive-actions">
+            <button class="dark-pill-btn sm" id="homeAdaptiveApplyBtn">Uygula</button>
+            <button class="light-pill-btn sm" id="homeAdaptiveDismissBtn">Sonra</button>
+          </div>
+        </div>
+
+        <!-- Bento Grid (Amber + Blue + Pink) -->
+        <div class="bento-grid">
+          <div class="bento-card card-amber" id="homeNextTaskCard">
+            <div class="card-top-row">
+              <span class="soft-badge" id="homeTaskBadge">Sıradaki</span>
+              <span class="time-pill" id="homeTaskTime">--:--</span>
+            </div>
+            <div class="card-amber-body">
+              <h3 class="bento-title" id="homeTaskTitle">Henüz görev yok</h3>
+              <p class="bento-desc" id="homeTaskStep">Mikrofonla konuş veya + tuşuyla aklındakini dök.</p>
+            </div>
+            <div class="card-amber-actions" id="homeTaskActions">
+              <button class="dark-pill-btn" id="homeStartFocusBtn">Odaklan</button>
+              <button class="circle-check-btn" id="homeCompleteTaskBtn" title="Tamamlandı" aria-label="Tamamlandı">✓</button>
+            </div>
+          </div>
+
+          <div class="bento-right-col">
+            <button class="bento-card card-blue" id="openActiveDiffBtn" type="button">
+              <div class="card-top-row">
+                <span class="soft-badge">Anlık</span>
+                <span class="mini-edit-dot">Değiştir</span>
+              </div>
+              <h3 class="bento-title-sm">Şu Anki Modun</h3>
+              <p class="bento-desc-sm" id="homeActiveDiffText">Tek dokunuşla seç</p>
+            </button>
+
+            <div class="bento-card card-pink">
+              <div class="pink-circle-row">
+                <button class="pink-action-circle" id="quickWaterBtn" title="Su içtim" aria-label="Su içtim">
+                  <span class="circle-emoji">💧</span>
+                  <span class="circle-lbl">Su</span>
+                </button>
+                <button class="pink-action-circle" id="quickFoodBtn" title="Yemek yedim" aria-label="Yemek yedim">
+                  <span class="circle-emoji">🍽️</span>
+                  <span class="circle-lbl">Yemek</span>
+                </button>
+                <button class="pink-action-circle" id="quickCareModalBtn" title="Uyku, enerji ve bakım" aria-label="Bakım">
+                  <span class="circle-emoji">🌙</span>
+                  <span class="circle-lbl">Bakım</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rule / Plan Note + Learned Habit Strip -->
+        <div class="habit-banner" id="homeHabitBanner">
+          <span class="habit-dot"></span>
+          <span id="homeHabitText">Kullandıkça çalışma ritmini burada özetleyeceğim.</span>
+        </div>
+
+        <!-- Compact RPG Companion Strip (1-tap to Armory & 506 Breeds) -->
+        <button type="button" class="home-pet-card" id="homePetCard">
+          <div class="home-pet-avatar" id="homePetMiniAvatar">🐾</div>
+          <div class="home-pet-info">
+            <div class="home-pet-title" id="homePetName">Mira Pati</div>
+            <div class="mini-muted" id="homePetMeta">Van Kedisi · Sv.1 · Güç 0</div>
+          </div>
+          <div class="home-pet-right">
+            <span class="pet-coin-pill sm" id="homePetCoins">🪙 45</span>
+            <span class="home-pet-cta">Zırh &amp; Irk →</span>
+          </div>
+        </button>
+      </section>
+
+      <!-- TAB 2: TASKS & FOCUS (Görevler & Odak) -->
+      <section class="tab-view" id="tab-tasks">
+        <div class="section-head">
+          <h2>Odak &amp; Görevler</h2>
+          <div class="head-pills">
+            <button class="text-pill-btn" id="tasksVoiceBtn">🎙️ Konuş</button>
+            <button class="text-pill-btn" id="openNewTaskModalBtn">+ Detaylı</button>
+            <button class="text-pill-btn" id="openCaptureFromTasksBtn">+ Hızlı</button>
+          </div>
+        </div>
+
+        <!-- Visual Melting Focus Timer -->
+        <div class="focus-card">
+          <div class="focus-top">
+            <div>
+              <span class="soft-badge badge-dark">Görsel Odak Sayacı</span>
+              <div class="focus-task-label" id="focusTaskLabel">Serbest odak oturumu</div>
+            </div>
+            <div class="focus-presets">
+              <button class="preset-btn" data-min="5">5 dk</button>
+              <button class="preset-btn active" data-min="15">15 dk</button>
+              <button class="preset-btn" data-min="25">25 dk</button>
+              <button class="preset-btn hidden" id="customFocusPresetBtn" data-min="10">10 dk</button>
+            </div>
+          </div>
+
+          <div class="focus-visual-row">
+            <div class="melting-timer-wrap">
+              <svg class="melting-svg" viewBox="0 0 120 120">
+                <circle class="ring-track" cx="60" cy="60" r="50" />
+                <circle class="ring-fill" id="focusRingProgress" cx="60" cy="60" r="50" />
+              </svg>
+              <div class="melting-time-text" id="focusTimerDisplay">15:00</div>
+            </div>
+            <div class="focus-side-controls">
+              <div class="focus-controls">
+                <button class="dark-pill-btn" id="focusStartBtn">Başlat</button>
+                <button class="light-pill-btn hidden" id="focusPauseBtn">Duraklat</button>
+                <button class="light-pill-btn hidden" id="focusFinishBtn">Bitir</button>
+              </div>
+              <button class="text-pill-btn" id="openSingleCardBtn" style="margin-top:8px;">🎯 Tek Kart Modu</button>
+            </div>
+          </div>
+
+          <div class="focus-extras">
+            <div class="extra-row">
+              <span class="mini-label">Odak sesi:</span>
+              <div class="chip-wrap compact" id="focusSoundChips">
+                <button type="button" class="chip-opt sm active" data-sound="off">Sessiz</button>
+                <button type="button" class="chip-opt sm" data-sound="brown">Kahverengi</button>
+                <button type="button" class="chip-opt sm" data-sound="rain">Yağmur</button>
+                <button type="button" class="chip-opt sm" data-sound="warm">Sakin</button>
+              </div>
+            </div>
+            <div class="extra-row" style="margin-top:8px;">
+              <span class="mini-label">Kopma dürtmesi:</span>
+              <div class="chip-wrap compact" id="driftIntervalChips">
+                <button type="button" class="chip-opt sm" data-drift="0">Kapalı</button>
+                <button type="button" class="chip-opt sm active" data-drift="10">10 dk</button>
+                <button type="button" class="chip-opt sm" data-drift="15">15 dk</button>
+              </div>
+            </div>
+            <div class="extra-row" style="margin-top:8px;">
+              <span class="mini-label">Başka yere dalınca:</span>
+              <div class="chip-wrap compact" id="leaveNudgeChips">
+                <button type="button" class="chip-opt sm" data-leave="0">Kapalı</button>
+                <button type="button" class="chip-opt sm" data-leave="20">20 sn</button>
+                <button type="button" class="chip-opt sm active" data-leave="45">45 sn</button>
+                <button type="button" class="chip-opt sm" data-leave="90">90 sn</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="focus-barrier-box hidden" id="focusBarrierBox">
+            <div class="mini-label">Nasıl geçti? (Alışkanlık motoru için tek tık)</div>
+            <div class="chip-wrap" id="focusOutcomeChips">
+              <button class="chip-opt active" data-outcome="completed">Tamamladım</button>
+              <button class="chip-opt" data-outcome="paused">Ara verdim</button>
+              <button class="chip-opt" data-outcome="interrupted">Bölündü</button>
+            </div>
+            <div class="mini-label" style="margin-top:8px;">Zorlayan bir şey oldu mu?</div>
+            <div class="chip-wrap" id="focusBarrierChips">
+              <button class="chip-opt" data-barrier="">Yok</button>
+              <button class="chip-opt" data-barrier="starting">Başlamak</button>
+              <button class="chip-opt" data-barrier="distractions">Dikkat dağılması</button>
+              <button class="chip-opt" data-barrier="overwhelm">Bunalmışlık</button>
+              <button class="chip-opt" data-barrier="fatigue">Yorgunluk</button>
+            </div>
+            <button class="dark-pill-btn full-width" id="saveFocusLogBtn" style="margin-top:10px;">Oturumu Kaydet</button>
+          </div>
+        </div>
+
+        <!-- Task Filters + Clean Slate -->
+        <div class="filter-bar">
+          <div class="filter-row">
+            <button class="filter-pill active" data-task-filter="active">Aktif</button>
+            <button class="filter-pill" data-task-filter="waiting_room" id="waitingFilterBtn">Bekleme Odası</button>
+            <button class="filter-pill" data-task-filter="done">Biten</button>
+          </div>
+          <button class="mini-btn" id="tasksCleanSlateBtn">✨ Temiz Sayfa</button>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+      </section>
+
+      <!-- TAB 3: REPORTS, DIGITAL WELLBEING & SMARTWATCH -->
+      
+      <!-- ==================== TAB: COMMUNITY (FEED · FORUMS · DM) ==================== -->
+      <section class="tab-view" id="tab-community">
+        <div class="section-head">
+          <h2>DEHB Topluluğu</h2>
+        </div>
+        <div id="communityRoot"></div>
+      </section>
+
+      <!-- ==================== TAB: DISCOVER (TESTS · ARTICLES · RPG PET) ==================== -->
+      <section class="tab-view" id="tab-discover">
+        <div class="section-head">
+          <h2>Keşfet &amp; Yoldaşım</h2>
+        </div>
+        <div class="seg-control" id="discoverSegControl">
+          <button type="button" class="seg-btn active" data-dseg="tests">🧪 Testler</button>
+          <button type="button" class="seg-btn" data-dseg="articles">📚 Makaleler</button>
+          <button type="button" class="seg-btn" data-dseg="pet">🐾 Yoldaşım</button>
+        </div>
+        <div class="dseg-panel active" id="dseg-tests">
+          <div id="adhdTestsRoot"></div>
+        </div>
+        <div class="dseg-panel" id="dseg-articles">
+          <div id="adhdArticlesRoot"></div>
+        </div>
+        <div class="dseg-panel" id="dseg-pet">
+          <div id="petCompanionRoot"></div>
+        </div>
+      </section>
+
+      <section class="tab-view" id="tab-reports">
+        <div class="section-head">
+          <h2>Raporlar &amp; Denge</h2>
+        </div>
+
+        <!-- 3-Pill Sub-Navigation inside Reports -->
+        <div class="seg-control" id="reportSegControl">
+          <button class="seg-btn active" data-rseg="overview">Özet</button>
+          <button class="seg-btn" data-rseg="wellbeing">Dijital Sağlık</button>
+          <button class="seg-btn" data-rseg="watch">Saat &amp; Beden</button>
+        </div>
+
+        <!-- REPORT SEG 1: OVERVIEW (7d -> 2y) -->
+        <div class="rseg-panel active" id="rseg-overview">
+        <div class="period-strip" id="periodStrip">
+          <button class="period-pill active" data-period="7d">7 Gün</button>
+          <button class="period-pill" data-period="30d">1 Ay</button>
+          <button class="period-pill" data-period="60d">2 Ay</button>
+          <button class="period-pill" data-period="90d">3 Ay</button>
+          <button class="period-pill" data-period="180d">6 Ay</button>
+          <button class="period-pill" data-period="365d">1 Yıl</button>
+          <button class="period-pill" data-period="730d">2 Yıl</button>
+        </div>
+
+        <div class="report-summary-card">
+          <div class="report-period-badge" id="reportPeriodLabel">Son 7 Gün</div>
+          <p class="report-observation" id="reportObservation">Veriler yükleniyor...</p>
+        </div>
+
+        <!-- Adaptive Self-Tuning Cards inside Reports -->
+        <div id="reportAdaptiveList"></div>
+
+        <div class="stats-grid">
+          <div class="stat-box stat-lilac">
+            <div class="stat-val" id="statFocusMin">0 dk</div>
+            <div class="stat-lbl">Odak süresi</div>
+            <div class="stat-delta" id="statFocusDelta"></div>
+          </div>
+          <div class="stat-box stat-amber">
+            <div class="stat-val" id="statTasksDone">0</div>
+            <div class="stat-lbl">Biten görev</div>
+            <div class="stat-delta" id="statTasksDelta"></div>
+          </div>
+          <div class="stat-box stat-blue">
+            <div class="stat-val" id="statEnergyMood">—</div>
+            <div class="stat-lbl">Enerji / Ruh hâli</div>
+          </div>
+          <div class="stat-box stat-pink">
+            <div class="stat-val" id="statSleep">—</div>
+            <div class="stat-lbl">Ort. uyku</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title-row">
+            <h3>Odak ve görev akışı</h3>
+            <span class="mini-muted" id="chartUnitLabel">dakika</span>
+          </div>
+          <div class="bar-chart" id="reportBarChart"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title-row">
+            <h3>MİRA Seni Nasıl Tanıyor?</h3>
+            <span class="soft-badge">Alışkanlıklar</span>
+          </div>
+          <ul class="habit-list" id="reportHabitList"></ul>
+          <div class="mini-metrics-row" id="reportExtraMetrics"></div>
+        </div>
+
+        <p class="caution-note" id="reportCaution">
+          Bu rapor yalnızca kendi kayıtlarının özetidir; klinik değerlendirme veya tanı değildir.
+        </p>
+        </div>
+
+        <!-- REPORT SEG 2: DIGITAL WELLBEING (Permission-First Automatic Sync & Gentle Limits) -->
+        <div class="rseg-panel" id="rseg-wellbeing">
+          <div class="connect-card" id="dwConnectCard">
+            <div class="panel-title-row" style="margin-bottom:6px;">
+              <strong style="font-size:14.5px;" id="dwConnectTitle">📱 Dijital Sağlık Bağlantısı</strong>
+              <span class="soft-badge" id="dwPermBadge">Kontrol ediliyor</span>
+            </div>
+            <p class="mini-muted" id="dwConnectSub" style="margin-bottom:10px;">
+              İzin verdiğinde telefonundaki uygulama süreleri arka planda otomatik okunur; senin elle girmen gerekmez.
+            </p>
+            <div class="btn-row">
+              <button class="dark-pill-btn sm" id="dwConnectActionBtn">İzin Ver ve Bağla</button>
+              <button class="light-pill-btn sm hidden" id="nativeSyncUsageBtn">↻ Şimdi Eşitle</button>
+              <button class="light-pill-btn sm hidden" id="iosScreenTimePickBtn">🛡️ Uygulama Seç (iOS)</button>
+            </div>
+          </div>
+
+          <div class="report-summary-card">
+            <div class="panel-title-row" style="margin-bottom:6px;">
+              <span class="report-period-badge" style="margin-bottom:0;">Dijital Denge</span>
+              <span class="mini-muted" id="dwAvgBadge">7g ort: 0 dk</span>
+            </div>
+            <div class="stat-val" id="dwTotalToday">0 dk</div>
+            <p class="report-observation" id="dwMainInsight" style="margin-top:6px;">Veriler yükleniyor...</p>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title-row">
+              <h3>Bugünkü Uygulamalar</h3>
+              <span class="mini-muted" id="dwLastSyncText"></span>
+            </div>
+            <div id="dwAppsList" class="simple-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title-row">
+              <h3>Nazik Günlük Sınırlar</h3>
+              <button class="text-pill-btn" id="openAddLimitBtn">+ Sınır Koy</button>
+            </div>
+            <div class="chip-wrap" id="limitPresetChips" style="margin-bottom:10px;">
+              <button type="button" class="chip-opt sm" data-lim-app="Instagram" data-lim-min="30">+ Instagram 30 dk</button>
+              <button type="button" class="chip-opt sm" data-lim-app="YouTube" data-lim-min="45">+ YouTube 45 dk</button>
+              <button type="button" class="chip-opt sm" data-lim-app="TikTok" data-lim-min="20">+ TikTok 20 dk</button>
+            </div>
+            <div id="dwLimitsList" class="simple-list"></div>
+          </div>
+
+          <details class="adv-details">
+            <summary class="adv-summary">Elle süre gir veya dosya aktar (isteğe bağlı)</summary>
+            <div class="adv-body">
+              <div class="btn-row">
+                <button class="light-pill-btn sm" style="flex:1;" id="openAddUsageBtn">+ Elle Süre Gir</button>
+                <button class="light-pill-btn sm" style="flex:1;" id="importUsageJsonBtn">⬆ JSON Aktar</button>
+                <input type="file" id="usageJsonFileInput" accept=".json,application/json" class="hidden" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- REPORT SEG 3: SMARTWATCH & BODY SIGNALS (Permission-First Health Connect / Apple HealthKit) -->
+        <div class="rseg-panel" id="rseg-watch">
+          <div class="connect-card" id="watchConnectCard">
+            <div class="panel-title-row" style="margin-bottom:6px;">
+              <strong style="font-size:14.5px;" id="watchConnectTitle">⌚ Sağlık &amp; Akıllı Saat Bağlantısı</strong>
+              <span class="soft-badge" id="watchPermBadge">Kontrol ediliyor</span>
+            </div>
+            <p class="mini-muted" id="watchConnectSub" style="margin-bottom:10px;">
+              Android'de Health Connect (Samsung Health, Wear OS vb.), iPhone'da Apple Sağlık (Apple Watch) üzerinden uyku, adım, nabız ve HRV otomatik çekilir.
+            </p>
+            <div class="btn-row">
+              <button class="dark-pill-btn sm" id="watchConnectActionBtn">Sağlık Uygulamasına Bağla</button>
+              <button class="light-pill-btn sm hidden" id="nativeSyncWatchBtn">↻ Şimdi Eşitle</button>
+            </div>
+          </div>
+
+          <div class="report-summary-card">
+            <div class="panel-title-row" style="margin-bottom:6px;">
+              <span class="report-period-badge" id="watchReadinessBadge" style="margin-bottom:0;">Beden Sinyali</span>
+              <span class="mini-muted" id="watchLastSyncText"></span>
+            </div>
+            <p class="report-observation" id="watchReadinessAdvice">Sağlık iznini bağladığında DEHB temponu uyku, nabız ve harekete göre otomatik uyarlayacağım.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box stat-lilac">
+              <div class="stat-val" id="wStatSleep">—</div>
+              <div class="stat-lbl">Uyku / Skor</div>
+            </div>
+            <div class="stat-box stat-amber">
+              <div class="stat-val" id="wStatSteps">—</div>
+              <div class="stat-lbl">Adım</div>
+            </div>
+            <div class="stat-box stat-blue">
+              <div class="stat-val" id="wStatHr">—</div>
+              <div class="stat-lbl">Dinlenme Nabzı</div>
+            </div>
+            <div class="stat-box stat-pink">
+              <div class="stat-val" id="wStatStress">—</div>
+              <div class="stat-lbl">Stres / HRV</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title-row">
+              <h3>DEHB İçin Beden Çıkarımları</h3>
+              <span class="soft-badge">Akıllı Uyarlama</span>
+            </div>
+            <div id="watchSignalsList" class="simple-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Saat × Odak İlişkisi</h3>
+            <ul class="habit-list" id="watchCorrList"></ul>
+          </div>
+
+          <details class="adv-details">
+            <summary class="adv-summary">Elle saat verisi gir veya dosya aktar (isteğe bağlı)</summary>
+            <div class="adv-body">
+              <div class="btn-row">
+                <button class="light-pill-btn sm" style="flex:1;" id="openAddWatchBtn">+ Elle Veri Gir</button>
+                <button class="light-pill-btn sm" style="flex:1;" id="importWatchJsonBtn">⬆ JSON Aktar</button>
+                <input type="file" id="watchJsonFileInput" accept=".json,application/json" class="hidden" />
+              </div>
+            </div>
+          </details>
+
+          <p class="caution-note" id="watchCaution">
+            Akıllı saat verileri yalnızca günlük tempoyu uyarlamak içindir; tıbbi tanı, kalp/uyku teşhisi veya ilaç doz kararı yerine geçmez.
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 4: SIMPLIFIED, CALM PROFILE & GUIDE (3 Clean Segments) -->
+      <section class="tab-view" id="tab-profile">
+        <!-- Compact Profile Summary Header -->
+        <div class="profile-hero-row">
+          <div class="avatar-btn lg" id="profileBigAvatar">M</div>
+          <div style="flex:1;min-width:0;">
+            <div class="profile-hero-name" id="profileHeroName">Kullanıcı</div>
+            <div class="mini-muted" id="profileHeroMeta">15 dk odak · Yumuşak ton</div>
+          </div>
+          <button class="text-pill-btn" id="profileOpenWidgetBtn">📌 Widget</button>
+        </div>
+
+        <!-- 3-Pill Segmented Navigation (Eliminates Wall of Text!) -->
+        <div class="seg-control" id="profileSegControl">
+          <button class="seg-btn active" data-pseg="guide">Kılavuzum</button>
+          <button class="seg-btn" data-pseg="reminders">Rutin &amp; İlaç</button>
+          <button class="seg-btn" data-pseg="settings">Ayarlar &amp; Veri</button>
+        </div>
+
+        <!-- SEGMENT A: Kılavuzum (Ultra-Clean ADHD User Manual) -->
+        <div class="pseg-panel active" id="pseg-guide">
+          <div class="panel-card">
+            <div class="panel-title-row">
+              <h3>Aktif Kuralların</h3>
+              <button type="button" class="text-pill-btn" id="toggleCustomRuleBtn">+ Özel kural</button>
+            </div>
+            <div id="rulesList" class="simple-list"></div>
+
+            <!-- Collapsible custom rule box (hidden until tapped so screen stays calm) -->
+            <div class="hidden" id="customRuleFormBox" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
+              <div class="rule-add-row">
+                <select id="ruleTypeSelect" class="text-input sm-select">
+                  <option value="avoid">Önerme</option>
+                  <option value="schedule">Saat Kuralı</option>
+                  <option value="prefer">Tercih Et</option>
+                </select>
+                <input type="text" id="ruleTextInput" class="text-input" placeholder="Örn. 11:00 öncesi ağır iş planlama..." />
+              </div>
+              <button class="dark-pill-btn full-width sm" id="addRuleBtn" style="margin-top:8px;">Kuralı Kaydet</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="mini-label" style="margin-bottom:8px;">Tek tıkla ekle</div>
+            <div class="chip-wrap" id="rulePresetChips">
+              <button type="button" class="chip-opt sm" data-rule-type="avoid" data-rule-text="Uzun açıklama yapma, kısa tut">+ Kısa tut</button>
+              <button type="button" class="chip-opt sm" data-rule-type="avoid" data-rule-text="Bana yürüyüş veya dışarı çıkma önerme">+ Yürüyüş önerme</button>
+              <button type="button" class="chip-opt sm" data-rule-type="schedule" data-rule-text="Sabahları ağır iş planlama">+ Sabah ağır iş yok</button>
+              <button type="button" class="chip-opt sm" data-rule-type="schedule" data-rule-text="20:00 sonrası ağır iş planlama">+ 20:00 sonrası ağır iş yok</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEGMENT B: Rutin & İlaç (Multi-Time, Weekdays, Edit, History, Real Notifications) -->
+        <div class="pseg-panel" id="pseg-reminders">
+          <div class="notif-strip">
+            <div>
+              <strong style="font-size:13px;">Bildirimler</strong>
+              <span class="mini-muted" id="notifStatusBadge" style="margin-left:6px;">Kontrol ediliyor</span>
+            </div>
+            <div class="btn-row">
+              <button class="dark-pill-btn sm" id="enableNotifBtn">Aç</button>
+              <button class="light-pill-btn sm" id="testNotifBtn">Test</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title-row">
+              <h3>Günlük Rutinler</h3>
+              <button class="dark-pill-btn sm" id="openNewRoutineBtn">+ Ekle</button>
+            </div>
+            <div id="routineList" class="simple-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title-row">
+              <h3>İlaç Hatırlatıcıları</h3>
+              <button class="dark-pill-btn sm" id="openNewMedBtn">+ Ekle</button>
+            </div>
+            <p class="mini-muted" style="margin-bottom:8px;">Yalnızca hekiminin reçetelediği kendi bilgilerin içindir; doz tavsiyesi vermez.</p>
+            <div id="medList" class="simple-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title-row">
+              <h3>Son 7 Gün İlaç Takibi</h3>
+              <span class="soft-badge" id="medAdherenceBadge">0 kayıt</span>
+            </div>
+            <div id="medHistoryList" class="simple-list"></div>
+          </div>
+        </div>
+
+        <!-- SEGMENT C: Ayarlar (Bulut Hesabı + Temel Ayarlar + Gelişmiş) -->
+        <div class="pseg-panel" id="pseg-settings">
+          <div class="panel-card" id="languageSettingsCard">
+            <div class="panel-title-row">
+              <h3>🌐 Dil &amp; Bölge</h3>
+              <span class="soft-badge" id="settingsCurrentLangName" data-no-i18n="1">Türkçe (TR)</span>
+            </div>
+            <p class="mini-muted" style="margin-bottom:10px;">
+              Avrupa'da konuşulan tüm diller (40), dünyanın en çok konuşulan dilleri (16) çevrimdışı hazır; ek 49 dünya diliyle toplam 105 dil desteklenir.
+            </p>
+            <button type="button" class="dark-pill-btn sm full-width" id="settingsOpenLangBtn">🌐 Dil Değiştir</button>
+          </div>
+
+          <div class="panel-card" id="cloudSyncCard" style="border-color:rgba(159,130,245,0.45);">
+            <div class="panel-title-row">
+              <h3>☁️ MİRA Hesabı &amp; Eşitleme</h3>
+              <span class="soft-badge" id="cloudStatusBadge">Çevrimdışı</span>
+            </div>
+            <p class="mini-muted" id="cloudStatusSub" style="margin-bottom:10px;">
+              Tek hesapla giriş yaptığında sohbet, forumlar ve tüm verilerin 4 cihazında güvenle eşitlenir.
+            </p>
+
+            <!-- Logged-out Login / Signup Box (Google · X · Meta · Phone SMS · Verified Email) -->
+            <div id="cloudAuthFormBox">
+              <div class="social-auth-stack">
+                <button type="button" class="google-auth-btn full-width" id="cloudGoogleBtn">
+                  <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                  </svg>
+                  <span>Google ile Devam Et</span>
+                </button>
+                <div class="two-col-row">
+                  <button type="button" class="social-auth-btn x-btn" id="cloudTwitterBtn">
+                    <span style="font-weight:900;font-size:15px;">𝕏</span>
+                    <span>X (Twitter)</span>
+                  </button>
+                  <button type="button" class="social-auth-btn meta-btn" id="cloudMetaBtn">
+                    <span style="font-weight:900;font-size:14px;">∞</span>
+                    <span>Meta / Facebook</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-or-divider"><span>veya e-posta / telefon ile</span></div>
+
+              <div class="seg-control" style="grid-template-columns:1fr 1fr;margin-bottom:8px;" id="cloudMethodSeg">
+                <button type="button" class="seg-btn active" data-auth-method="email">✉️ E-posta</button>
+                <button type="button" class="seg-btn" data-auth-method="phone">📱 Telefon (SMS)</button>
+              </div>
+
+              <!-- Optional Signup Identity Fields (Private Username + Public Display Name) -->
+              <div class="auth-identity-grid" style="margin-bottom:8px;">
+                <input type="text" id="cloudSignupPrivUser" class="text-input" style="margin-top:0;font-size:12.5px;" maxlength="30" placeholder="🔒 Gizli kullanıcı adı (kimseye gözükmez)" />
+                <input type="text" id="cloudSignupPubName" class="text-input" style="margin-top:0;font-size:12.5px;" maxlength="48" placeholder="👤 Görünen isim (diğerlerine gözüken)" />
+              </div>
+
+              <!-- Email + Password Panel -->
+              <div id="cloudEmailPanel">
+                <div class="two-col-row" style="margin-bottom:8px;">
+                  <input type="email" id="cloudEmailInput" class="text-input" style="margin-top:0;font-size:13px;" placeholder="E-posta adresin" autocomplete="email" />
+                  <input type="password" id="cloudPassInput" class="text-input" style="margin-top:0;font-size:13px;" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password" />
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="dark-pill-btn sm" style="flex:1;" id="cloudLoginBtn">Giriş Yap</button>
+                  <button type="button" class="light-pill-btn sm" style="flex:1;" id="cloudSignupBtn">Kayıt Ol</button>
+                </div>
+                <p class="mini-muted" style="margin-top:6px;font-size:11px;">
+                  Güvenlik gereği e-posta ile kayıtta doğrulama bağlantısı gönderilir. Gizli kullanıcı adın yalnızca sana görünür.
+                </p>
+              </div>
+
+              <!-- Phone SMS OTP Panel -->
+              <div class="hidden" id="cloudPhonePanel">
+                <div class="btn-row" style="margin-bottom:8px;">
+                  <input type="tel" id="cloudPhoneInput" class="text-input" style="margin:0;flex:1;font-size:13px;" placeholder="05XX XXX XX XX veya +90..." autocomplete="tel" />
+                  <button type="button" class="dark-pill-btn sm" id="cloudPhoneSendBtn">SMS Kodu Gönder</button>
+                </div>
+                <div class="hidden" id="cloudPhoneVerifyRow">
+                  <div class="btn-row" style="margin-bottom:6px;">
+                    <input type="text" id="cloudPhoneCodeInput" class="text-input" style="margin:0;flex:1;letter-spacing:0.25em;font-weight:800;text-align:center;" maxlength="6" inputmode="numeric" placeholder="6 haneli SMS kodu" />
+                    <button type="button" class="dark-pill-btn sm" id="cloudPhoneVerifyBtn">Doğrula &amp; Gir</button>
+                  </div>
+                </div>
+                <p class="mini-muted" style="font-size:11px;">
+                  Türkiye numaralarında başına 0 veya +90 yazabilirsin; tek kullanımlık 6 haneli SMS koduyla giriş yapılır.
+                </p>
+              </div>
+            </div>
+
+            <!-- 2FA Login Challenge Box (appears when user has Gmail 2FA enabled) -->
+            <div class="hidden auth-2fa-box" id="cloud2faLoginBox">
+              <div class="panel-title-row" style="margin-bottom:6px;">
+                <strong style="font-size:13.5px;">🔐 2 Adımlı Doğrulama</strong>
+                <span class="soft-badge">E-posta Kodu</span>
+              </div>
+              <p class="mini-muted" id="cloud2faLoginHint" style="margin-bottom:8px;">
+                E-postana (Gmail) gönderilen 6 haneli doğrulama kodunu gir.
+              </p>
+              <div class="btn-row" style="margin-bottom:8px;">
+                <input type="text" id="cloud2faCodeInput" class="text-input" style="margin:0;flex:1;letter-spacing:0.25em;font-weight:800;text-align:center;" maxlength="6" inputmode="numeric" placeholder="000000" />
+                <button type="button" class="dark-pill-btn sm" id="cloud2faVerifyBtn">Doğrula</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="mini-btn" id="cloud2faResendBtn">↻ Kodu Tekrar Gönder</button>
+                <button type="button" class="mini-btn" id="cloud2faCancelBtn">İptal</button>
+              </div>
+            </div>
+
+            <!-- Logged-in Active Sync & Optional Email 2FA Controls -->
+            <div class="hidden" id="cloudLoggedInBox">
+              <div class="btn-row">
+                <button type="button" class="dark-pill-btn sm" style="flex:1;" id="cloudSyncNowBtn">↻ Şimdi Eşitle</button>
+                <button type="button" class="mini-btn danger" id="cloudLogoutBtn">Çıkış Yap</button>
+              </div>
+
+              <!-- Account Identity: Private Username (Hidden) vs Public Display Name (Visible) -->
+              <div class="auth-identity-box">
+                <div class="panel-title-row" style="margin-bottom:6px;">
+                  <strong style="font-size:12.8px;">🪪 Hesap Kimliği</strong>
+                  <span class="soft-badge">Gizli &amp; Açık İsim</span>
+                </div>
+                <label class="field-label" style="margin-bottom:6px;font-size:11.8px;">🔒 Gizli Kullanıcı Adın <span class="mini-muted">(Diğer insanlara kesinlikle gözükmez)</span>
+                  <input type="text" id="cloudLoggedPrivUser" class="text-input" style="margin-top:3px;font-size:12.8px;" maxlength="30" placeholder="gizli_kullanici_adin" />
+                </label>
+                <label class="field-label" style="margin-bottom:8px;font-size:11.8px;">👤 Görünen İsmin <span class="mini-muted">(Toplulukta ve sohbette herkese gözükür)</span>
+                  <input type="text" id="cloudLoggedPubName" class="text-input" style="margin-top:3px;font-size:12.8px;" maxlength="48" placeholder="Diğer insanların göreceği isim" />
+                </label>
+                <button type="button" class="light-pill-btn sm full-width" id="cloudSaveIdentityBtn">Kimlik Bilgilerini Kaydet</button>
+              </div>
+
+              <!-- Optional Gmail / Email 2FA Security Panel -->
+              <div class="auth-2fa-settings-box hidden" id="cloud2faSettingsBox">
+                <div class="panel-title-row" style="margin-bottom:4px;">
+                  <strong style="font-size:13px;">🔐 2 Adımlı Doğrulama (E-posta / Gmail)</strong>
+                  <span class="soft-badge" id="cloud2faStatusBadge">Kapalı</span>
+                </div>
+                <p class="mini-muted" id="cloud2faStatusDesc" style="margin-bottom:8px;font-size:11.8px;">
+                  Ekstra güvenlik istersen açabilirsin: her girişte e-postana (Gmail) tek kullanımlık 6 haneli doğrulama kodu istenir.
+                </p>
+                <div class="btn-row" id="cloud2faActionRow">
+                  <button type="button" class="light-pill-btn sm" id="cloud2faEnableStartBtn">🛡️ 2FA'yı Aç (Gmail Kodu)</button>
+                  <button type="button" class="mini-btn danger hidden" id="cloud2faDisableBtn">2FA'yı Kapat</button>
+                </div>
+                <div class="hidden" id="cloud2faEnrollVerifyBox" style="margin-top:8px;">
+                  <p class="mini-muted" style="margin-bottom:6px;font-size:11.8px;">E-postana (Gmail) gönderilen 6 haneli onay kodunu girerek 2FA'yı etkinleştir:</p>
+                  <div class="btn-row">
+                    <input type="text" id="cloud2faEnrollCodeInput" class="text-input" style="margin:0;flex:1;letter-spacing:0.25em;font-weight:800;text-align:center;" maxlength="6" inputmode="numeric" placeholder="000000" />
+                    <button type="button" class="dark-pill-btn sm" id="cloud2faEnrollConfirmBtn">Onayla &amp; Aç</button>
+                    <button type="button" class="mini-btn" id="cloud2faEnrollCancelBtn">İptal</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Developer-only fallback config (completely hidden automatically once deployed with GitHub Secrets) -->
+            <details id="cloudManualCfgDetails" style="margin-top:10px;">
+              <summary class="mini-muted" style="cursor:pointer;font-weight:700;font-size:11.5px;">⚙️ Geliştirici Sunucu Bağlantısı</summary>
+              <div style="margin-top:8px;">
+                <input type="url" id="cloudUrlInput" class="text-input" style="margin-top:0;margin-bottom:6px;font-size:12px;" placeholder="https://PROJE.supabase.co" />
+                <input type="text" id="cloudAnonKeyInput" class="text-input" style="margin-top:0;margin-bottom:8px;font-size:12px;" placeholder="Anon public key" />
+                <button type="button" class="light-pill-btn sm full-width" id="cloudSaveCfgBtn">Bağlantıyı Kaydet</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="panel-card">
+            <h3>Temel Ayarlar</h3>
+            <label class="field-label">Adın
+              <input type="text" id="profName" class="text-input" maxlength="80" placeholder="Adın" />
+            </label>
+            <label class="field-label">İletişim tonu
+              <div class="chip-wrap" id="profStyleChips">
+                <button type="button" class="chip-opt sm" data-style="gentle">Yumuşak</button>
+                <button type="button" class="chip-opt sm" data-style="direct">Net &amp; Kısa</button>
+                <button type="button" class="chip-opt sm" data-style="minimal">Minimal</button>
+              </div>
+            </label>
+            <div class="two-col-row">
+              <label class="field-label">Odak süresi (dk)
+                <input type="number" id="profFocusMin" class="text-input" min="5" max="60" value="15" />
+              </label>
+              <label class="field-label">Plan başlangıcı (saat)
+                <input type="number" id="profStartHour" class="text-input" min="0" max="23" value="9" />
+              </label>
+            </div>
+            <label class="field-label">Genel zorlandığın alanlar</label>
+            <div class="chip-wrap" id="profMainDiffChips"></div>
+            <button class="dark-pill-btn full-width" id="saveProfileBtn" style="margin-top:12px;">Kaydet</button>
+          </div>
+
+          <button class="light-pill-btn full-width" id="createShortcutBtn" style="margin-bottom:10px;">🖥️ Masaüstüne Tek Tık Kısayol Oluştur</button>
+
+          <!-- Collapsible Advanced, AI & Backup Drawer -->
+          <div class="panel-card creator-settings-card" id="creatorSupportSettingsCard">
+            <div class="panel-title-row">
+              <h3>☕ Geliştiriciye Destek Ol</h3>
+              <span class="soft-badge" id="settingsCreatorBadge">Buy Me a Coffee · Yakında</span>
+            </div>
+            <p class="mini-muted" style="margin-bottom:10px;line-height:1.48;">
+              MİRA'yı tek başıma, reklamsız ve kimsenin verisini satmadan geliştiriyorum. Uygulama işine yarıyorsa sunucu ve geliştirme giderlerine dilediğin tutarda katkıda bulunabilirsin; destek olmadan da tüm özellikler ücretsiz kalır.
+            </p>
+            <p class="creator-sup-coming hidden" id="settingsCreatorComingNote"></p>
+            <div class="btn-row" style="flex-wrap:wrap;">
+              <button type="button" class="creator-sup-bmc-btn" style="flex:1;" id="settingsCreatorBmcBtn">☕ Buy Me a Coffee ile Destek Ol</button>
+              <button type="button" class="light-pill-btn sm hidden" id="settingsCreatorSecBtn">Alternatif Destek</button>
+            </div>
+          </div>
+
+          <details class="adv-details">
+            <summary class="adv-summary">Gelişmiş, Yapay Zekâ ve Yedekleme</summary>
+            <div class="adv-body">
+              <div class="toggle-row" style="margin-top:0;margin-bottom:8px;">
+                <div>
+                  <div class="toggle-title">Koyu Mod (Gece Dostu)</div>
+                  <div class="toggle-sub">Göz yorgunluğunu azaltan koyu renk paleti.</div>
+                </div>
+                <input type="checkbox" id="profDarkToggle" class="switch-input" />
+              </div>
+              <div class="toggle-row" style="margin-top:0;margin-bottom:8px;">
+                <div>
+                  <div class="toggle-title">Dijital Sağlık İzin &amp; Entegrasyonu</div>
+                  <div class="toggle-sub">Uygulama sürelerini ve sınırlarını planına yansıtır.</div>
+                </div>
+                <input type="checkbox" id="profDwToggle" class="switch-input" />
+              </div>
+              <div class="toggle-row" style="margin-top:0;margin-bottom:8px;">
+                <div>
+                  <div class="toggle-title">Akıllı Saat Verileri Entegrasyonu</div>
+                  <div class="toggle-sub">Uyku, adım ve stres verilerini DEHB önerilerine bağlar.</div>
+                </div>
+                <input type="checkbox" id="profWatchToggle" class="switch-input" />
+              </div>
+              <div class="toggle-row" style="margin-top:0;margin-bottom:12px;">
+                <div>
+                  <div class="toggle-title">Kişiye Özel Yapay Zekâ Desteği</div>
+                  <div class="toggle-sub" id="aiToggleHint">Açıldığında durumuna ve kılavuzuna göre sıfırdan öneri üretir.</div>
+                </div>
+                <input type="checkbox" id="profAiToggle" class="switch-input" />
+              </div>
+              <div class="simple-list">
+                <div class="btn-row">
+                  <button class="light-pill-btn" style="flex:1;" id="exportDataBtn">⬇ Yedek İndir</button>
+                  <button class="light-pill-btn" style="flex:1;" id="importDataBtn">⬆ Yedek Yükle</button>
+                  <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+                </div>
+                <div class="toggle-row" style="margin-top:0;margin-bottom:8px;">
+                  <div>
+                    <div class="toggle-title" id="storageModeTitle">Çalışma Modu: Otomatik</div>
+                    <div class="toggle-sub" id="storageModeSub">İnternet veya bilgisayar yoksa telefon içinde çevrimdışı çalışır.</div>
+                  </div>
+                  <button type="button" class="mini-btn primary" id="toggleOfflineModeBtn">Değiştir</button>
+                </div>
+
+                <!-- v1.9 PC Pairing Card (visible when running on PC localhost) -->
+                <div class="hidden" id="pcPairingSection" style="margin-bottom:10px;padding:12px;border-radius:16px;background:rgba(159,130,245,0.12);border:1px solid rgba(159,130,245,0.3);">
+                  <div class="panel-title-row" style="margin-bottom:6px;">
+                    <span class="mini-label">🔐 Wi-Fi Telefon Eşleştirme (Bilgisayar)</span>
+                    <span class="soft-badge" id="pcPairPinBadge">PIN: ------</span>
+                  </div>
+                  <p class="mini-muted" id="pcPairInfoText" style="margin-bottom:8px;">
+                    Ortak Wi-Fi'de tüm verilerin Bearer token ile korunur. Telefondaki MİRA'ya bu 6 haneli PIN'i girerek otomatik eşitlemeyi açabilirsin.
+                  </p>
+                  <div class="btn-row">
+                    <button type="button" class="mini-btn" id="refreshPinInfoBtn">↻ PIN Göster</button>
+                    <button type="button" class="mini-btn danger" id="rotatePinTokenBtn">🔑 PIN / Anahtar Yenile</button>
+                  </div>
+                </div>
+
+                <!-- v1.9 Phone <-> PC Auto-Sync Card (visible in Offline / Mobile / LAN modes) -->
+                <div id="syncBridgeSection" style="margin-bottom:10px;padding:12px;border-radius:16px;background:rgba(159,130,245,0.10);border:1px solid rgba(159,130,245,0.28);">
+                  <div class="panel-title-row" style="margin-bottom:6px;">
+                    <span class="mini-label">🔄 Bilgisayar ↔ Telefon Otomatik Eşitleme</span>
+                    <span class="soft-badge" id="syncStatusBadge">Eşleşmedi</span>
+                  </div>
+                  <p class="mini-muted" id="syncStatusSub" style="margin-bottom:8px;">
+                    Bilgisayarındaki MİRA adresini ve 6 haneli PIN kodunu bir kez gir; görev, odak ve sağlık kayıtları otomatik birleşsin.
+                  </p>
+                  <div class="two-col-row" style="margin-bottom:8px;">
+                    <input type="text" id="syncServerUrlInput" class="text-input" style="margin-top:0;font-size:12.5px;" placeholder="http://192.168.1.25:8000" />
+                    <input type="text" id="syncPinInput" class="text-input" style="margin-top:0;font-size:12.5px;" maxlength="6" inputmode="numeric" placeholder="6 haneli PIN" />
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="dark-pill-btn sm" id="pairAndSyncBtn">🔐 Eşleştir ve Eşitle</button>
+                    <button type="button" class="light-pill-btn sm hidden" id="syncNowBtn">↻ Şimdi Eşitle</button>
+                    <button type="button" class="mini-btn danger hidden" id="unpairSyncBtn">Bağlantıyı Kes</button>
+                  </div>
+                </div>
+                <div class="hidden" id="androidBridgeSection" style="margin-bottom:10px;padding:10px;border-radius:14px;background:rgba(159,130,245,0.12);">
+                  <div class="mini-label" style="margin-bottom:6px;">📱 Android Yerel İzinler &amp; Bağlantı</div>
+                  <div class="btn-row" style="margin-bottom:6px;">
+                    <button type="button" class="mini-btn" id="andPermUsageBtn">Ekran Süresi İzni</button>
+                    <button type="button" class="mini-btn" id="andPermHealthBtn">Saat / Health İzni</button>
+                    <button type="button" class="mini-btn" id="andPermOverlayBtn">Üstte Gösterme</button>
+                    <button type="button" class="mini-btn" id="andPermNotifBtn">Bildirim İzni</button>
+                  </div>
+                  <button type="button" class="light-pill-btn sm full-width" id="andServerUrlBtn">🌐 Sunucu Adresini Değiştir</button>
+                </div>
+                <button class="light-pill-btn full-width" id="shutdownServerBtn">⏻ MİRA Sunucusunu Kapat</button>
+                <button class="danger-pill-btn full-width" id="resetDataBtn">Tüm Veriyi Sil</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Discreet User Feedback / Bug Report / Feature Request Drawer (low-profile in Settings) -->
+          <details class="adv-details" id="feedbackDetails">
+            <summary class="adv-summary">📩 Hata Bildir veya Özellik İste</summary>
+            <div class="adv-body">
+              <p class="mini-muted" style="margin-bottom:10px;line-height:1.45;">
+                Bir sorunla karşılaştıysan veya eklenmesini istediğin bir özellik varsa buradan doğrudan geliştiriciye iletebilirsin.
+              </p>
+              <label class="field-label">Bildirim Türü
+                <select id="fbKindSelect" class="text-input">
+                  <option value="bug">🐛 Hata / Sorun Raporu</option>
+                  <option value="feature">💡 Özellik / İyileştirme İsteği</option>
+                  <option value="other">💬 Genel Geri Bildirim</option>
+                </select>
+              </label>
+              <label class="field-label">Kısa Başlık
+                <input type="text" id="fbSubjectInput" class="text-input" maxlength="120" placeholder="Örn. Odak sayacı bildirimi veya yeni fikir..." />
+              </label>
+              <label class="field-label">Açıklama
+                <textarea id="fbMessageInput" class="text-area" rows="3" maxlength="2000" placeholder="Ne olduğunu veya ne eklenmesini istediğini kısaca yaz..."></textarea>
+              </label>
+              <label class="field-label">İletişim (İsteğe bağlı — dönüş istersen)
+                <input type="text" id="fbContactInput" class="text-input" maxlength="120" placeholder="E-posta veya @kullaniciadi (zorunlu değil)" />
+              </label>
+              <p class="mini-muted hidden" id="fbOutboxStatus" style="margin-bottom:8px;color:var(--lilac-deep);font-weight:600;"></p>
+              <div class="btn-row">
+                <button type="button" class="dark-pill-btn sm" style="flex:1;" id="fbSubmitBtn">📩 Geliştiriciye Gönder</button>
+                <button type="button" class="light-pill-btn sm" id="fbCopyBtn" title="Metni panoya kopyala">📋 Kopyala</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Floating Black Pill Navigation -->
+    <nav class="bottom-nav" aria-label="Ana gezinme">
+      <button class="nav-item active" data-tab="home" aria-label="Ana Ekran" title="Ana Ekran">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+      </button>
+      <button class="nav-item" data-tab="tasks" aria-label="Görevler ve Odak" title="Görevler ve Odak">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/>
+        </svg>
+      </button>
+      <button class="nav-item" data-tab="community" aria-label="Topluluk, Forumlar ve Mesajlar" title="Topluluk &amp; Forumlar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </button>
+      <button class="nav-item" data-tab="discover" aria-label="DEHB Testleri ve Makaleler" title="DEHB Testleri &amp; Makaleler">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <path d="M9 7h6M9 11h6"/>
+        </svg>
+      </button>
+      <button class="nav-item" data-tab="reports" aria-label="Raporlar" title="Raporlar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 15v-3M12 15V8M16 15v-5"/>
+        </svg>
+      </button>
+      <button class="nav-item" data-tab="profile" aria-label="Profil ve Ayarlar" title="Profil &amp; Ayarlar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- FULLSCREEN SINGLE-CARD FOCUS OVERLAY -->
+  <div class="single-card-overlay hidden" id="singleCardOverlay">
+    <div class="single-card-inner">
+      <div class="sc-top">
+        <span class="soft-badge">🎯 TEK KART MODU</span>
+        <button class="close-x" id="closeSingleCardBtn" title="Normal ekrana dön">✕</button>
+      </div>
+      <h2 class="sc-title" id="scTaskTitle">Odak oturumu</h2>
+      <div class="melting-timer-wrap lg">
+        <svg class="melting-svg" viewBox="0 0 120 120">
+          <circle class="ring-track dark" cx="60" cy="60" r="50" />
+          <circle class="ring-fill bright" id="scRingProgress" cx="60" cy="60" r="50" />
+        </svg>
+        <div class="melting-time-text lg" id="scTimerDisplay">15:00</div>
+      </div>
+      <div class="sc-substeps" id="scSubstepsBox"></div>
+      <div class="sc-controls">
+        <button class="dark-pill-btn invert" id="scStartPauseBtn">Başlat</button>
+        <button class="light-pill-btn" id="scFinishBtn">Bitir</button>
+      </div>
+      <div class="sc-sound-row">
+        <span style="font-size:12px;opacity:0.75;">Ses:</span>
+        <button class="chip-opt sm" data-sc-sound="off">Sessiz</button>
+        <button class="chip-opt sm" data-sc-sound="brown">Kahverengi</button>
+        <button class="chip-opt sm" data-sc-sound="rain">Yağmur</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SWITCH ACTIVE FOCUS CONFIRMATION (Fixes silent ignore!) -->
+  <div class="sheet-backdrop hidden" id="switchFocusSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <h3 style="font-size:18px;margin-bottom:6px;">Devam eden odak var</h3>
+      <p class="mini-muted" id="switchFocusText" style="margin-bottom:14px;"></p>
+      <div class="simple-list">
+        <button class="dark-pill-btn full-width" id="confirmSwitchFocusBtn">Mevcut oturumu kaydet ve yeni göreve geç</button>
+        <button class="light-pill-btn full-width" id="cancelSwitchFocusBtn">Eski görevde kal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TASK EDITOR SHEET (Due date, Scheduled date, Energy, Duration, Manual Substeps!) -->
+  <div class="sheet-backdrop hidden" id="taskEditSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="taskEditHeading">Görevi Düzenle</h3>
+        <button class="close-x" data-close-sheet="taskEditSheet">✕</button>
+      </div>
+      <label class="field-label">Başlık
+        <input type="text" id="teTitle" class="text-input" maxlength="240" />
+      </label>
+      <div class="two-col-row">
+        <label class="field-label">Son tarih
+          <input type="date" id="teDue" class="text-input" />
+        </label>
+        <label class="field-label">Planlanan gün
+          <input type="date" id="teScheduled" class="text-input" />
+        </label>
+      </div>
+      <div class="two-col-row">
+        <label class="field-label">Tahmini süre (dk)
+          <input type="number" id="teMinutes" class="text-input" min="1" max="600" value="15" />
+        </label>
+        <label class="field-label">Kategori
+          <select id="teCategory" class="text-input">
+            <option value="personal">Kişisel</option>
+            <option value="study">Ders / Tez</option>
+            <option value="work">İş</option>
+            <option value="home">Ev</option>
+            <option value="health">Sağlık</option>
+          </select>
+        </label>
+      </div>
+      <label class="field-label">Efor seviyesi (Düşük Pil filtresi için)
+        <div class="chip-wrap" id="teEnergyChips">
+          <button type="button" class="chip-opt sm" data-te-energy="low">Düşük</button>
+          <button type="button" class="chip-opt sm active" data-te-energy="medium">Orta</button>
+          <button type="button" class="chip-opt sm" data-te-energy="high">Ağır</button>
+        </div>
+      </label>
+      <label class="field-label">Notlar (isteğe bağlı)
+        <textarea id="teNotes" class="text-area" rows="2"></textarea>
+      </label>
+      <div class="field-label">Alt adımlar (elle ekle veya sil)
+        <div id="teSubstepsList" class="simple-list" style="margin:6px 0;"></div>
+        <div class="btn-row">
+          <input type="text" id="teNewSubstepInput" class="text-input" style="flex:1;margin-top:0;" placeholder="Yeni küçük adım yaz..." />
+          <button type="button" class="light-pill-btn sm" id="teAddSubstepBtn">+ Ekle</button>
+        </div>
+      </div>
+      <button class="dark-pill-btn full-width" id="saveTaskEditBtn" style="margin-top:10px;">Değişiklikleri Kaydet</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ROUTINE / MEDICATION MULTI-TIME & WEEKDAYS EDITOR -->
+  <div class="sheet-backdrop hidden" id="reminderEditSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="remEditHeading">Hatırlatıcı Ekle</h3>
+        <button class="close-x" data-close-sheet="reminderEditSheet">✕</button>
+      </div>
+      <label class="field-label" id="remTitleLabel">Başlık
+        <input type="text" id="remTitleInput" class="text-input" maxlength="160" />
+      </label>
+      <label class="field-label" id="remDetailsLabel">Not / Talimat (isteğe bağlı)
+        <input type="text" id="remDetailsInput" class="text-input" maxlength="1000" />
+      </label>
+      <div class="field-label">Saatler (birden fazla ekleyebilirsin)
+        <div class="chip-wrap" id="remTimesChips" style="margin:6px 0;"></div>
+        <div class="btn-row">
+          <input type="time" id="remAddTimeInput" class="text-input" style="flex:1;margin-top:0;" value="09:00" />
+          <button type="button" class="light-pill-btn sm" id="remAddTimeBtn">+ Saat Ekle</button>
+        </div>
+      </div>
+      <div class="field-label">Günler
+        <div class="btn-row" style="margin-bottom:6px;">
+          <button type="button" class="mini-btn" id="remEveryDayBtn">Her gün</button>
+          <button type="button" class="mini-btn" id="remWeekdaysBtn">Hafta içi</button>
+        </div>
+        <div class="chip-wrap" id="remWeekdaysChips"></div>
+      </div>
+      <button class="dark-pill-btn full-width" id="saveRemEditBtn" style="margin-top:10px;">Kaydet</button>
+    </div>
+  </div>
+
+  <!-- HYPERFOCUS / DRIFT CHECK-IN NUDGE MODAL -->
+  <div class="sheet-backdrop hidden" id="driftNudgeSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <h3 style="font-size:19px;margin-bottom:6px;">Hâlâ bu işte misin?</h3>
+      <p class="mini-muted" style="margin-bottom:14px;">Yargı yok — kopup gitmeni veya hiperodakta kendini unutmanı yakalamak için kısa bir yoklama.</p>
+      <div class="simple-list">
+        <button class="dark-pill-btn full-width" id="driftStayBtn">✓ Evet, devam ediyorum</button>
+        <button class="light-pill-btn full-width" id="driftRefocusBtn">↻ Dağıldım, şimdi geri dönüyorum</button>
+        <button class="light-pill-btn full-width" id="driftBreakBtn">💧 Kısa mola / Su içeyim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK SUPPORT SHEET -->
+  <div class="sheet-backdrop hidden" id="supportSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>Şimdi neye ihtiyacın var?</h3>
+        <button class="close-x" data-close-sheet="supportSheet">✕</button>
+      </div>
+      <div class="chip-wrap" id="supportModeChips"></div>
+      <button class="link-btn" id="toggleMoreModesBtn">Diğer durumları göster</button>
+      <div class="chip-wrap hidden" id="supportMoreModeChips" style="margin-top:6px;"></div>
+
+      <div class="field-label" style="margin-top:12px;">
+        <div class="panel-title-row" style="margin-bottom:4px;">
+          <span>Kısaca ne oluyor? (İsteğe bağlı)</span>
+          <button type="button" class="mini-btn" id="supportMicBtn">🎙️ Konuş</button>
+        </div>
+        <textarea id="supportSituationInput" class="text-area" rows="2" placeholder="Örn. Tezimi yazmam lazım ama başlayamıyorum, ya da odayı toplamalıyım..."></textarea>
+      </div>
+
+      <div class="mini-label" style="margin-top:8px;">Şu an özellikle zorlayan (anlık):</div>
+      <div class="chip-wrap" id="supportActiveDiffChips"></div>
+      <button class="dark-pill-btn full-width" id="requestSupportBtn" style="margin-top:12px;">Bana Özel Adım Öner</button>
+
+      <div class="support-result hidden" id="supportResultBox">
+        <div class="urgent-banner hidden" id="supportUrgentBanner">Acil Destek — Yalnız kalma, güvendiğin birine ulaş veya 112'yi ara.</div>
+        <div class="result-badge-row"><span class="soft-badge" id="supportSourceBadge">Akıllı Yerel Motor</span></div>
+        <p class="result-reflection" id="supportReflection"></p>
+        <div class="result-step-box">
+          <div class="result-step-label">ŞİMDİ TEK ADIM</div>
+          <div class="result-step-text" id="supportStep"></div>
+        </div>
+        <div class="support-breakdown-box hidden" id="supportBreakdownBox">
+          <div class="breakdown-head">
+            <span class="breakdown-title">🪜 İşi Küçük Aşamalara Böldüm</span>
+            <span class="soft-badge" id="supportBreakdownMeta">0/0 · ~0 dk</span>
+          </div>
+          <p class="breakdown-intro" id="supportBreakdownIntro"></p>
+          <div class="test-bar-track" style="margin:6px 0 10px;">
+            <div class="test-bar-fill" id="supportBreakdownBar" style="width:0%"></div>
+          </div>
+          <div class="breakdown-steps" id="supportBreakdownSteps"></div>
+          <button type="button" class="dark-pill-btn sm full-width" id="supportSaveAsTaskBtn" style="margin-top:10px;">+ Görevlerime Ekle (Alt Adımlarıyla)</button>
+        </div>
+        <p class="result-followup" id="supportFollowup"></p>
+        <p class="result-why" id="supportWhy"></p>
+        <div class="feedback-row" id="supportFeedbackRow">
+          <button class="dark-pill-btn" id="feedbackYesBtn">İşe yaradı ✓</button>
+          <button class="light-pill-btn" id="feedbackNoBtn">Başka yol dene ↻</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK CAPTURE / VOICE BRAIN DUMP SHEET -->
+  <div class="sheet-backdrop hidden" id="captureSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>Aklındakini dök</h3>
+        <button class="close-x" data-close-sheet="captureSheet">✕</button>
+      </div>
+      <p class="mini-muted">Konuşarak veya yazarak dağınık dök; MİRA kısa görevlere ve 3 tiklenebilir alt adıma böler.</p>
+      <div class="voice-status-bar hidden" id="voiceStatusBar">
+        <span class="pulse-dot"></span>
+        <span id="voiceStatusText">Dinliyorum... Konuşmayı bitirince tekrar dokun.</span>
+      </div>
+      <textarea id="captureInput" class="text-area" rows="3" placeholder="Örn. Yarınki sunumu açıp kapak yazacağım, faturaları öde, su al..."></textarea>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="light-pill-btn" id="captureMicBtn">🎙️ Konuş</button>
+        <button class="light-pill-btn" id="capturePreviewBtn">Ayıkla (Önizle)</button>
+        <button class="dark-pill-btn" id="captureDirectSaveBtn">Hemen Kaydet</button>
+        <button class="text-pill-btn" id="captureOpenDetailBtn">Tarih / Detay</button>
+      </div>
+      <div id="capturePreviewList" class="simple-list" style="margin-top:10px;"></div>
+      <button class="dark-pill-btn full-width hidden" id="confirmCaptureSaveBtn" style="margin-top:10px;">Önizlenenleri Kaydet</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ACTIVE DIFFICULTIES INSTANT SHEET -->
+  <div class="sheet-backdrop hidden" id="activeDiffSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>Şu an seni ne zorluyor?</h3>
+        <button class="close-x" data-close-sheet="activeDiffSheet">✕</button>
+      </div>
+      <p class="mini-muted">DEHB'de zorluklar saat içinde değişebilir. İstediğin zaman tek dokunuşla güncelle.</p>
+      <div class="chip-wrap" id="activeDiffModalChips" style="margin:12px 0;"></div>
+      <button class="dark-pill-btn full-width" id="saveActiveDiffModalBtn">Güncelle</button>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK CARE + OPTIONAL 1-5 ENERGY & MOOD SCORES -->
+  <div class="sheet-backdrop hidden" id="careSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>Hızlı Öz Bakım</h3>
+        <button class="close-x" data-close-sheet="careSheet">✕</button>
+      </div>
+      <p class="mini-muted">Sadece bildiklerini işaretle; boş bıraktıkların "hayır" sayılmaz.</p>
+      <label class="field-label">Ruh hâlin
+        <div class="chip-wrap" id="careMoodChips">
+          <button type="button" class="chip-opt active" data-mood="steady">Dengeli</button>
+          <button type="button" class="chip-opt" data-mood="low">Düşük</button>
+          <button type="button" class="chip-opt" data-mood="high_energy">Yüksek enerji</button>
+          <button type="button" class="chip-opt" data-mood="overstimulated">Aşırı uyarılmış</button>
+          <button type="button" class="chip-opt" data-mood="anxious">Kaygılı</button>
+        </div>
+      </label>
+      <div class="two-col-row">
+        <div class="field-label">Enerji (1–5)
+          <div class="score-row" id="careEnergyScoreRow">
+            <button type="button" class="score-dot" data-es="1">1</button>
+            <button type="button" class="score-dot" data-es="2">2</button>
+            <button type="button" class="score-dot" data-es="3">3</button>
+            <button type="button" class="score-dot" data-es="4">4</button>
+            <button type="button" class="score-dot" data-es="5">5</button>
+          </div>
+        </div>
+        <div class="field-label">Ruh hâli (1–5)
+          <div class="score-row" id="careMoodScoreRow">
+            <button type="button" class="score-dot" data-ms="1">1</button>
+            <button type="button" class="score-dot" data-ms="2">2</button>
+            <button type="button" class="score-dot" data-ms="3">3</button>
+            <button type="button" class="score-dot" data-ms="4">4</button>
+            <button type="button" class="score-dot" data-ms="5">5</button>
+          </div>
+        </div>
+      </div>
+      <label class="field-label">Kaç saat uyudun? (İsteğe bağlı)
+        <input type="number" id="careSleepInput" class="text-input" min="0" max="24" placeholder="Örn. 7" />
+      </label>
+      <div class="btn-row" style="margin-top:8px;">
+        <button type="button" class="chip-opt" id="careFoodToggle" data-tri="null">Yemek: Belirtilmedi</button>
+        <button type="button" class="chip-opt" id="careWaterToggle" data-tri="null">Su: Belirtilmedi</button>
+      </div>
+      <button class="dark-pill-btn full-width" id="saveCareBtn" style="margin-top:14px;">Kaydet</button>
+    </div>
+  </div>
+
+  <!-- MODAL: LIGHTWEIGHT 1-STEP ONBOARDING -->
+  <div class="sheet-backdrop hidden" id="onboardingSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <h2 style="font-size:22px;margin-bottom:4px;">MİRA'ya hoş geldin</h2>
+      <p class="mini-muted" style="margin-bottom:14px;">Karmaşık kurulum yok. Sadece adın ve şu an en çok zorlandığın 1–2 alan yeterli.</p>
+      <label class="field-label">Sana nasıl hitap edelim?
+        <input type="text" id="onbNameInput" class="text-input" placeholder="Adın" maxlength="80" />
+      </label>
+      <label class="field-label">Bugünlerde en çok hangisi zorluyor?
+        <div class="chip-wrap" id="onbDiffChips"></div>
+      </label>
+      <button class="dark-pill-btn full-width" id="finishOnboardingBtn" style="margin-top:16px;">Başla</button>
+    </div>
+  </div>
+
+
+  <!-- MODAL: ADD/UPDATE APP USAGE -->
+  <div class="sheet-backdrop hidden" id="appUsageSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>Uygulama Süresi Ekle</h3>
+        <button class="close-x" data-close-sheet="appUsageSheet">✕</button>
+      </div>
+      <p class="mini-muted" style="margin-bottom:10px;">Bugün hangi uygulamada ne kadar vakit geçtiğini kaydet; MİRA suçlamadan hedeflerinle dengelesin.</p>
+      <label class="field-label">Uygulama adı
+        <input type="text" id="auNameInput" class="text-input" placeholder="Örn. Instagram, YouTube, TikTok" maxlength="80" />
+      </label>
+      <div class="two-col-row">
+        <label class="field-label">Bugünkü süre (dk)
+          <input type="number" id="auMinInput" class="text-input" min="0" max="1440" value="25" />
+        </label>
+        <label class="field-label">23:00 sonrası (dk)
+          <input type="number" id="auLateInput" class="text-input" min="0" max="600" value="0" />
+        </label>
+      </div>
+      <label class="field-label">Kategori
+        <select id="auCatSelect" class="text-input">
+          <option value="social">Sosyal Medya</option>
+          <option value="video">Video / Yayın</option>
+          <option value="game">Oyun</option>
+          <option value="messaging">Mesajlaşma</option>
+          <option value="work">Çalışma / Üretkenlik</option>
+          <option value="other">Diğer</option>
+        </select>
+      </label>
+      <button class="dark-pill-btn full-width" id="saveAppUsageBtn" style="margin-top:8px;">Kaydet</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD APP LIMIT -->
+  <div class="sheet-backdrop hidden" id="appLimitSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>Nazik Günlük Sınır Koy</h3>
+        <button class="close-x" data-close-sheet="appLimitSheet">✕</button>
+      </div>
+      <label class="field-label">Uygulama adı
+        <input type="text" id="alNameInput" class="text-input" placeholder="Örn. Instagram" maxlength="80" />
+      </label>
+      <label class="field-label">Günlük hedef sınır (dakika)
+        <input type="number" id="alMinInput" class="text-input" min="5" max="480" value="30" />
+      </label>
+      <button class="dark-pill-btn full-width" id="saveAppLimitBtn" style="margin-top:8px;">Sınırı Kaydet</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD SMARTWATCH / HEALTH METRICS -->
+  <div class="sheet-backdrop hidden" id="watchMetricSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>Akıllı Saat Verileri</h3>
+        <button class="close-x" data-close-sheet="watchMetricSheet">✕</button>
+      </div>
+      <p class="mini-muted" style="margin-bottom:10px;">Saatindeki değerleri (yalnızca elinde olanları) gir; MİRA günlük temponu buna göre uyarlasın.</p>
+      <div class="two-col-row">
+        <label class="field-label">Uyku (saat)
+          <input type="number" step="0.5" id="wmSleepHours" class="text-input" min="0" max="24" placeholder="Örn. 6.5" />
+        </label>
+        <label class="field-label">Uyku skoru (0-100)
+          <input type="number" id="wmSleepScore" class="text-input" min="0" max="100" placeholder="Örn. 74" />
+        </label>
+      </div>
+      <div class="two-col-row">
+        <label class="field-label">Adım sayısı
+          <input type="number" id="wmSteps" class="text-input" min="0" max="200000" placeholder="Örn. 6500" />
+        </label>
+        <label class="field-label">Dinlenme nabzı (bpm)
+          <input type="number" id="wmHr" class="text-input" min="30" max="220" placeholder="Örn. 68" />
+        </label>
+      </div>
+      <div class="two-col-row">
+        <label class="field-label">Stres skoru (0-100)
+          <input type="number" id="wmStress" class="text-input" min="0" max="100" placeholder="Örn. 42" />
+        </label>
+        <label class="field-label">HRV (ms, isteğe bağlı)
+          <input type="number" id="wmHrv" class="text-input" min="5" max="300" placeholder="Örn. 55" />
+        </label>
+      </div>
+      <button class="dark-pill-btn full-width" id="saveWatchMetricBtn" style="margin-top:8px;">Saat Verisini Kaydet</button>
+    </div>
+  </div>
+
+  <!-- MODAL: LAN WI-FI PIN PAIRING GATE (v1.9 Security) -->
+  <div class="sheet-backdrop hidden" id="lanAuthSheet">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>🔐 MİRA Güvenli Bağlantı</h3>
+        <button class="close-x" data-close-sheet="lanAuthSheet">✕</button>
+      </div>
+      <p class="mini-muted" style="margin-bottom:10px;">
+        Bu sunucu ortak Wi-Fi koruması altında. Bilgisayardaki MİRA penceresinde veya Ayarlar ekranında görünen 6 haneli eşleştirme PIN kodunu gir.
+      </p>
+      <label class="field-label">6 Haneli PIN Kodu
+        <input type="text" id="lanGatePinInput" class="text-input" maxlength="6" inputmode="numeric" placeholder="Örn. 482910" />
+      </label>
+      <button class="dark-pill-btn full-width" id="lanGateSubmitBtn" style="margin-top:10px;">Doğrula ve Bağlan</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>window.MIRA_STATIC_WEB_MODE = true;</script>
+  <script src="support_banks.js"></script>
+  <script src="offline_engine.js"></script>
+  <script src="cloud-config.js"></script>
+  <script src="cloud_sync.js"></script>
+  <script src="adhd_tests.js"></script>
+  <script src="articles_data.js"></script>
+  <script src="articles_ui.js"></script>
+  <script src="community.js"></script>
+  <script src="pet_breeds.js"></script>
+  <script src="pet_companion.js"></script>
+  <script src="feedback.js"></script>
+  <script src="app.js"></script>
+  <script src="support-config.js"></script>
+  <script src="creator_support.js"></script>
+  <script src="i18n_data.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

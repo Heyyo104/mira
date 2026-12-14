@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MİRA Mini Widget</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      background: #F6F5FC; color: #141418; padding: 12px;
+      min-height: 100vh; display: flex; flex-direction: column; gap: 10px;
+    }
+    .w-top { display: flex; justify-content: space-between; align-items: center; }
+    .w-brand { font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; color: #524292; }
+    .w-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E4DCFD; }
+    .w-card { background: #F8BF5E; border-radius: 20px; padding: 13px; }
+    .w-lbl { font-size: 10px; font-weight: 800; opacity: 0.72; letter-spacing: 0.06em; }
+    .w-title { font-size: 15.5px; font-weight: 800; margin-top: 4px; line-height: 1.25; }
+    .w-step { font-size: 12px; margin-top: 5px; line-height: 1.35; opacity: 0.88; }
+    .w-subs { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+    .w-sub {
+      display: flex; align-items: flex-start; gap: 7px;
+      background: rgba(255,255,255,0.65); border-radius: 10px; padding: 6px 8px;
+      font-size: 11.5px; line-height: 1.3; cursor: pointer;
+    }
+    .w-sub.done { opacity: 0.52; text-decoration: line-through; }
+    .w-sub input { margin-top: 2px; accent-color: #141418; }
+    .w-actions { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+    .btn { border: none; border-radius: 999px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .btn-dark { background: #141418; color: #FFF; }
+    .btn-light { background: rgba(255,255,255,0.9); color: #141418; }
+
+    .w-focus {
+      background: #FFFFFF; border: 1px solid #EAEAF2; border-radius: 18px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .w-clock { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .w-add {
+      display: flex; gap: 6px; align-items: center;
+      background: #FFFFFF; border: 1px solid #EAEAF2; border-radius: 999px; padding: 4px 6px 4px 12px;
+    }
+    .w-add input { flex: 1; border: none; outline: none; font-size: 12px; background: transparent; color: #141418; }
+    .w-add button { width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer; font-size: 13px; display: grid; place-items: center; }
+    .w-mic { background: #F2F0FE; color: #141418; }
+    .w-mic.rec { background: #D94242; color: #FFF; }
+    .w-send { background: #141418; color: #FFF; }
+
+    .w-support { background: #B8A2FA; border-radius: 18px; padding: 11px 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .chip { background: rgba(255,255,255,0.9); border: none; border-radius: 999px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .w-out { margin-top: 7px; background: #FFF; border-radius: 12px; padding: 8px 10px; font-size: 11.5px; line-height: 1.4; display: none; }
+    .w-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-size: 11px; color: #6C6D7A; }
+    a { color: #141418; font-weight: 700; text-decoration: none; }
+
+    body.dark-theme { background: #111118; color: #F2F2F8; }
+    body.dark-theme .w-brand { color: #C4B0FA; }
+    body.dark-theme .w-badge { background: #272042; color: #E4DDFB; }
+    body.dark-theme .w-card { background: #D9A14A; color: #121218; }
+    body.dark-theme .w-support { background: #8F76DB; color: #121218; }
+    body.dark-theme .w-focus, body.dark-theme .w-add { background: #1A1A25; border-color: #2A2A3B; color: #F2F2F8; }
+    body.dark-theme .w-add input { color: #F2F2F8; }
+    body.dark-theme .w-out { background: #1A1A25; color: #F2F2F8; }
+    body.dark-theme a { color: #C4B0FA; }
+  </style>
+</head>
+<body>
+  <div class="w-top">
+    <span class="w-brand">MİRA WIDGET</span>
+    <span class="w-badge" id="wModeBadge">Normal Mod</span>
+  </div>
+
+  <!-- Next Task + Checkable Substeps -->
+  <div class="w-card">
+    <div class="w-lbl">SIRADAKİ GÖREV</div>
+    <div class="w-title" id="wTitle">Yükleniyor...</div>
+    <div class="w-step" id="wStep"></div>
+    <div class="w-subs" id="wSubs"></div>
+    <div class="w-actions">
+      <button class="btn btn-dark" id="wDoneBtn">✓ Görevi Bitir</button>
+      <button class="btn btn-light" id="wRefreshBtn">↻</button>
+    </div>
+  </div>
+
+  <!-- Mini Focus Timer -->
+  <div class="w-focus">
+    <div>
+      <div class="w-lbl">HIZLI ODAK</div>
+      <div class="w-clock" id="wClock">15:00</div>
+    </div>
+    <div style="display:flex;gap:5px;">
+      <button class="btn btn-light" id="wMin5Btn">5 dk</button>
+      <button class="btn btn-dark" id="wFocusToggleBtn">Başlat</button>
+    </div>
+  </div>
+
+  <!-- Quick Voice / Text Capture -->
+  <div class="w-add">
+    <input type="text" id="wAddInput" placeholder="Hızlı görev yaz veya konuş..." />
+    <button class="w-mic" id="wMicBtn" title="Sesle ekle">🎙️</button>
+    <button class="w-send" id="wSendBtn" title="Ekle">+</button>
+  </div>
+
+  <!-- Quick Support -->
+  <div class="w-support">
+    <div class="w-lbl">HIZLI DESTEK</div>
+    <div class="chips">
+      <button class="chip" data-m="starting">Başlayamıyorum</button>
+      <button class="chip" data-m="overwhelm">Bunalmışım</button>
+      <button class="chip" data-m="crash">Çöküş</button>
+    </div>
+    <div class="w-out" id="wSupportOut"></div>
+  </div>
+
+  <div class="w-foot">
+    <span id="wCount">0 aktif görev</span>
+    <a href="index.html" target="_blank">Tam Uygulamayı Aç ↗</a>
+  </div>
+
+  <script>window.MIRA_STATIC_WEB_MODE = true;</script>
+  <script src="support_banks.js"></script>
+  <script src="offline_engine.js"></script>
+  <script>
+    const STORAGE_MODE_KEY = "mira_storage_mode_v16";
+    let currentTask = null;
+    let focusPlanned = 15;
+    let focusRemSec = 15 * 60;
+    let focusEndMs = null;
+    let focusRunning = false;
+    let focusSessionId = null;
+    let focusTicker = null;
+
+    function syncWidgetTheme() {
+      document.body.classList.toggle("dark-theme", localStorage.getItem("mira_theme_v14") === "dark");
+    }
+    syncWidgetTheme();
+    window.addEventListener("storage", (e) => {
+      if (e.key === "mira_theme_v14") syncWidgetTheme();
+      if (e.key === "mira_offline_db_v16") loadWidget();
+    });
+
+    function isOfflineWidget() {
+      if (window.MIRA_STATIC_WEB_MODE) return true;
+      const pref = localStorage.getItem(STORAGE_MODE_KEY) || "auto";
+      const h = window.location.hostname || "";
+      const p = window.location.protocol || "";
+      return pref === "offline" || h === "appassets.androidplatform.net" || p === "mira-app:" || p === "file:";
+    }
+
+    async function wApi(path, options = {}) {
+      const method = (options.method || "GET").toUpperCase();
+      let parsedBody = {};
+      if (typeof options.body === "string" && options.body) {
+        try { parsedBody = JSON.parse(options.body); } catch {}
+      }
+      const runOffline = () => {
+        if (!window.MiraOfflineEngine) throw new Error("Çevrimdışı motor bulunamadı.");
+        return window.MiraOfflineEngine.dispatch(method, path, parsedBody);
+      };
+      if (isOfflineWidget()) return runOffline();
+      try {
+        const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+        const tok = (localStorage.getItem("mira_sync_token_v19") || "").trim();
+        if (tok) headers["Authorization"] = `Bearer ${tok}`;
+        const res = await fetch(path, {
+          ...options,
+          headers,
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } catch (err) {
+        if (window.MiraOfflineEngine) return runOffline();
+        throw err;
+      }
+    }
+
+    function esc(s) {
+      return String(s || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    }
+
+    function updateClockUI() {
+      const m = String(Math.floor(focusRemSec / 60)).padStart(2, "0");
+      const s = String(focusRemSec % 60).padStart(2, "0");
+      document.getElementById("wClock").textContent = `${m}:${s}`;
+      document.getElementById("wFocusToggleBtn").textContent = focusRunning ? "Duraklat" : "Başlat";
+    }
+
+    async function loadWidget() {
+      try {
+        const data = await wApi("/api/widget");
+        document.getElementById("wModeBadge").textContent = data.low_battery_mode ? "🔋 Düşük Pil" : "Normal Mod";
+        document.getElementById("wCount").textContent = `${data.active_count} aktif görev`;
+        if (!focusRunning && !focusSessionId && data.preferred_focus_minutes) {
+          focusPlanned = data.preferred_focus_minutes;
+          focusRemSec = focusPlanned * 60;
+          updateClockUI();
+        }
+        currentTask = data.next_task;
+        const subsEl = document.getElementById("wSubs");
+        if (currentTask) {
+          document.getElementById("wTitle").textContent = currentTask.title;
+          const subs = currentTask.substeps || [];
+          if (subs.length) {
+            document.getElementById("wStep").textContent = "";
+            subsEl.innerHTML = subs.map((s, idx) => `
+              <label class="w-sub ${s.done ? "done" : ""}" data-idx="${idx}">
+                <input type="checkbox" ${s.done ? "checked" : ""} />
+                <span>${esc(s.text)}</span>
+              </label>
+            `).join("");
+            subsEl.querySelectorAll(".w-sub").forEach((row) => {
+              row.querySelector("input").onchange = async () => {
+                const idx = Number(row.dataset.idx);
+                const updatedSubs = subs.map((x, i) => (i === idx ? { ...x, done: !x.done } : x));
+                await wApi(`/api/tasks/${currentTask.id}`, {
+                  method: "PATCH",
+                  body: JSON.stringify({ substeps: updatedSubs })
+                });
+                loadWidget();
+              };
+            });
+          } else {
+            subsEl.innerHTML = "";
+            document.getElementById("wStep").textContent = data.active_micro_step || "";
+          }
+          document.getElementById("wDoneBtn").style.display = "inline-block";
+        } else {
+          subsEl.innerHTML = "";
+          document.getElementById("wTitle").textContent = "Şu an bekleyen görev yok";
+          document.getElementById("wStep").textContent = "Aşağıdan sesle veya yazarak hızlıca ekleyebilirsin.";
+          document.getElementById("wDoneBtn").style.display = "none";
+        }
+      } catch {
+        document.getElementById("wTitle").textContent = "Veriler yüklenemedi";
+      }
+    }
+
+    document.getElementById("wDoneBtn").onclick = async () => {
+      if (!currentTask) return;
+      await wApi(`/api/tasks/${currentTask.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: "done" })
+      });
+      loadWidget();
+    };
+    document.getElementById("wRefreshBtn").onclick = loadWidget;
+
+    document.getElementById("wMin5Btn").onclick = () => {
+      if (focusRunning) return;
+      focusPlanned = 5; focusRemSec = 300; focusSessionId = null;
+      updateClockUI();
+    };
+
+    document.getElementById("wFocusToggleBtn").onclick = async () => {
+      if (focusRunning) {
+        focusRunning = false;
+        clearInterval(focusTicker);
+        focusEndMs = null;
+        updateClockUI();
+        return;
+      }
+      if (!focusSessionId) {
+        const f = await wApi("/api/focus", {
+          method: "POST",
+          body: JSON.stringify({ task_id: currentTask ? currentTask.id : null, planned_minutes: focusPlanned })
+        });
+        focusSessionId = f.id;
+      }
+      focusRunning = true;
+      focusEndMs = Date.now() + focusRemSec * 1000;
+      updateClockUI();
+      focusTicker = setInterval(async () => {
+        focusRemSec = Math.max(0, Math.ceil((focusEndMs - Date.now()) / 1000));
+        updateClockUI();
+        if (focusRemSec <= 0) {
+          clearInterval(focusTicker);
+          focusRunning = false;
+          if (focusSessionId) {
+            await wApi(`/api/focus/${focusSessionId}/finish`, {
+              method: "PATCH",
+              body: JSON.stringify({ actual_minutes: focusPlanned, outcome: "completed", barrier: "" })
+            });
+            focusSessionId = null;
+          }
+          focusRemSec = focusPlanned * 60;
+          updateClockUI();
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("MİRA Odak Bitti!", { body: "Kısa bir mola verebilirsin." });
+          }
+        }
+      }, 500);
+    };
+
+    async function quickAddTask() {
+      const inp = document.getElementById("wAddInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      await wApi("/api/capture", {
+        method: "POST",
+        body: JSON.stringify({ text: txt, save: true })
+      });
+      inp.value = "";
+      loadWidget();
+    }
+    document.getElementById("wSendBtn").onclick = quickAddTask;
+    document.getElementById("wAddInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") quickAddTask();
+    });
+
+    let rec = null;
+    document.getElementById("wMicBtn").onclick = () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return alert("Sesle yazma Chrome veya Edge tarayıcısında çalışır.");
+      if (rec) { rec.stop(); return; }
+      rec = new SR();
+      rec.lang = "tr-TR";
+      document.getElementById("wMicBtn").classList.add("rec");
+      rec.onresult = (ev) => {
+        document.getElementById("wAddInput").value = ev.results[0][0].transcript;
+      };
+      rec.onend = () => {
+        document.getElementById("wMicBtn").classList.remove("rec");
+        rec = null;
+        if (document.getElementById("wAddInput").value.trim()) quickAddTask();
+      };
+      rec.start();
+    };
+
+    document.querySelectorAll("[data-m]").forEach((btn) => {
+      btn.onclick = async () => {
+        const out = document.getElementById("wSupportOut");
+        out.style.display = "block";
+        out.textContent = "Hazırlanıyor...";
+        const data = await wApi("/api/support", {
+          method: "POST",
+          body: JSON.stringify({ selected_difficulty: btn.dataset.m, situation: "" })
+        });
+        out.textContent = data.one_step;
+      };
+    });
+
+    Promise.resolve(window.MiraOfflineEngine?.hydrateFromIndexedDB?.()).finally(() => loadWidget());
+    setInterval(loadWidget, 30000);
+  </script>
+</body>
+</html>

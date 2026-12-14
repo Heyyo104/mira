@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>tr</string>
+	<key>CFBundleDisplayName</key>
+	<string>MİRA</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSHealthShareUsageDescription</key>
+	<string>MİRA uyku, adım, dinlenme nabzı ve HRV verilerini yalnızca DEHB günlük temponu uyarlamak için okur.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>İsteğe bağlı olarak aynı Wi-Fi ağındaki MİRA bilgisayar sunucusuna bağlanmak için kullanılır.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>MİRA topluluk profil fotoğrafını seçebilmek için fotoğraf arşivine erişim ister.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>MİRA sesle hızlı görev eklemek ve durumunu anlatmak için mikrofon izni kullanır.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>MİRA konuştuğun görevleri yazıya çevirmek için konuşma tanıma izni kullanır.</string>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.mira.adhd.oauth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>mira</string>
+			</array>
+		</dict>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>

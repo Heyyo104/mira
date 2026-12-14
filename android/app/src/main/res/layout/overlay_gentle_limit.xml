@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_overlay_card"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="MİRA · NAZİK SINIR"
+        android:textColor="#B39AF8"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/ovTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Günlük sınırına ulaştın"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/ovMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Yargı yok — beynin biraz nefes aramış olabilir. Şimdi MİRA'ya dönmek ister misin?"
+        android:textColor="#D0CCE8"
+        android:textSize="13.5sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/ovReturnBtn"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_widget_card"
+            android:text="MİRA'ya Dön"
+            android:textAllCaps="false"
+            android:textColor="#141418"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/ovSnoozeBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_pill_light"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:text="+5 dk daha"
+            android:textAllCaps="false"
+            android:textColor="#141418" />
+    </LinearLayout>
+</LinearLayout>

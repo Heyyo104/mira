@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MİRA — Gizlilik Politikası</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./icon.svg" alt="MİRA logosu" />
+        <span>MİRA</span>
+      </a>
+      <div class="header-cta">
+        <a class="btn btn-outline btn-sm" href="./index.html">← Ana Sayfa</a>
+        <a class="btn btn-primary btn-sm" href="./app/index.html">Web Sürümü</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width:780px;">
+      <div class="section-header">
+        <div class="section-kicker">Şeffaflık ve Veri Güvenliği</div>
+        <h2>Gizlilik Politikası</h2>
+        <p>Son güncelleme: Kasım 2026</p>
+      </div>
+
+      <div class="info-card" style="margin-bottom:16px;">
+        <h3>1. Verilerin Nerede Saklanır?</h3>
+        <p>
+          MİRA varsayılan olarak <strong>yerel ve çevrimdışı (offline-first)</strong> çalışır. Web sürümünde görevlerin,
+          odak oturumların, rutinlerin ve öz bakım kayıtların yalnızca kendi tarayıcının yerel depolama alanında
+          (<code>localStorage</code> / <code>IndexedDB</code>) tutulur. Bilgisayar sürümünde veriler yalnızca kendi bilgisayarındaki
+          yerel SQLite veritabanında saklanır. Geliştiriciye veya merkezi bir sunucuya otomatik veri gönderilmez.
+        </p>
+      </div>
+
+      <div class="info-card" style="margin-bottom:16px;">
+        <h3>2. İsteğe Bağlı Özellikler ve İzinler</h3>
+        <p>
+          <strong>Mikrofon:</strong> Yalnızca sen sesli görev ekleme düğmesine bastığında tarayıcı/cihaz konuşma tanıma servisi üzerinden kullanılır.<br />
+          <strong>Android Dijital Sağlık ve Health Connect:</strong> Yalnızca açık izin verdiğinde uygulama süreleri ile uyku, adım, dinlenme nabzı ve HRV verileri günlük DEHB temponu uyarlamak için cihaz içinde okunur.<br />
+          <strong>İsteğe Bağlı Bulut Eşitleme (Supabase):</strong> Aynı hesapla Windows, Web, Android ve iPhone arasında eşitleme açtığında kayıtların yalnızca kendi kullanıcı kimliğine bağlı (Row Level Security korumalı) veritabanında şifreli HTTPS üzerinden eşitlenir. Oturum açmadığın sürece buluta hiçbir veri gönderilmez.<br />
+          <strong>Topluluk, Forumlar ve Özel Mesajlar (DM):</strong> Ana Akış ve Forum gönderileri oturum açmış MİRA üyelerine görünür; 1'e 1 özel mesajlar (DM) ise PostgreSQL Row Level Security ile korunur ve yalnızca gönderen ile alıcı tarafından okunabilir. DEHB test sonuçların yalnızca kendi cihazında yerel olarak saklanır.<br />
+          <strong>Yerel Wi-Fi Eşitleme:</strong> İsteğe bağlı olarak telefonunu kendi bilgisayarındaki MİRA ile eşleştirirsen veri aktarımı 6 haneli PIN ve Bearer token doğrulamasıyla yalnızca kendi cihazların arasında yapılır.<br />
+          <strong>İsteğe Bağlı Yapay Zekâ:</strong> Bilgisayar sürümünde kendi Gemini API anahtarını ekleyip yapay zekâ desteğini açmadığın sürece hiçbir metin dış AI servisine gönderilmez.
+                  <br />
+          <strong>Çoklu Giriş ve Gizli Kullanıcı Adı:</strong> E-posta, Google, X, Meta veya isteğe bağlı SMS ile giriş yapabilirsin. Gizli kullanıcı adın <code>mira_private_accounts</code> tablosunda yalnızca sana açık RLS kuralıyla saklanır; toplulukta ve özel mesajlarda diğer kullanıcılara kesinlikle gösterilmez.<br />
+          <strong>Hata Bildirimi ve Dil Çevirisi:</strong> Hata raporları yalnızca oturum açmış kullanıcılar tarafından gönderilir. 56 dil tamamen çevrimdışı çalışır; isteğe bağlı diğer dillerde yalnızca statik arayüz metinleri çevrilir, kişisel görev/ilaç/sohbet kayıtların çeviri servislerine gönderilmez.
+        </p>
+      </div>
+
+      <div class="info-card" style="margin-bottom:16px;">
+        <h3>3. Reklam, Analitik ve Üçüncü Taraf Paylaşımı</h3>
+        <p>
+          MİRA'da reklam ağı, üçüncü taraf takip çerezi veya veri satışı yoktur. İstediğin zaman <em>Ayarlar → Gelişmiş</em>
+          altından tüm verilerini JSON olarak dışa aktarabilir veya tek tıkla kalıcı olarak silebilirsin.
+        </p>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Tıbbi Sorumluluk Reddi:</strong> MİRA tıbbi bir cihaz değildir; tanı koymaz, tedavi önermez ve hekim/eczacı
+        rehberliğinin yerini tutmaz.
+      </div>
+    </div>
+  </main>
+
+  <script src="./site-config.js"></script>
+  <script src="./site.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "MİRA — DEHB Günlük Destek",
+  "short_name": "MİRA",
+  "description": "DEHB dostu, sade ve kişiye uyarlanabilir günlük destek uygulaması.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E6E0FA",
+  "theme_color": "#141418",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mini Widget",
+      "short_name": "Widget",
+      "url": "/widget.html"
+    },
+    {
+      "name": "Sesli Görev Ekle",
+      "short_name": "Sesle Ekle",
+      "url": "/?action=voice"
+    },
+    {
+      "name": "Hızlı Destek",
+      "short_name": "Destek",
+      "url": "/?action=support"
+    }
+  ]
+}

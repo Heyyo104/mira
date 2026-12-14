@@ -1,0 +1,7 @@
+MİRA v1.9 — GÜVENLİ Wİ-Fİ + OTOMATİK TELEFON↔PC EŞİTLEME BACKEND
+
+1) Klasöre gir, Terminal'de:
+      python start_mira.py
+2) Bilgisayarda http://127.0.0.1:8000 otomatik açılır ve Masaüstü MIRA kısayolu v1.9'a güncellenir.
+3) Telefonu eşleştirmek için Terminalde (veya PC'de Ayarlar → Gelişmiş'te) görünen 6 haneli PIN kodunu kullan.
+4) Sadece kendi bilgisayarında (ağ kapalı) kullanmak istersen .env dosyasına MIRA_HOST=127.0.0.1 ekleyebilirsin.

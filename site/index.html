@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MİRA — DEHB'li bir birey tarafından geliştirilen, yargılamayan, sade ve çevrimdışı çalışan günlük destek uygulaması. Bilgisayar, Android ve Web sürümleri." />
+  <title>MİRA — DEHB Günlük Destek Uygulaması</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="./icon.svg" alt="MİRA logosu" />
+        <span>MİRA</span>
+        <span class="version-pill" data-mira-version>v2.11.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Sayfa bölümleri">
+        <a href="#indir">İndir</a>
+        <a href="#amac">Amacımız</a>
+        <a href="#gelistirici">Hikâyemiz</a>
+        <a href="#dehb-nedir">DEHB Nedir?</a>
+      </nav>
+
+      <div class="header-cta">
+        <button class="icon-btn" id="siteLangBtn" title="Dil / Language" aria-label="Language" style="padding:0 10px;width:auto;font-weight:800;font-size:12px;">🌐 <span id="siteLangCode" data-no-i18n="1">TR</span></button>
+        <button class="icon-btn" id="siteThemeBtn" type="button" title="Açık / Koyu Tema" aria-label="Tema değiştir">
+          <span id="siteThemeIcon">🌙</span>
+        </button>
+        <a class="btn btn-primary btn-sm" data-link="webapp" href="./app/index.html">Web Sürümü</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">✦ DEHB'li bir birey tarafından, DEHB beynine göre tasarlandı</div>
+          <h1>Suçluluk üretmeyen, küçük adımla başlatan günlük destek.</h1>
+          <p class="hero-lead">
+            MİRA; karmaşık listelerle bunaltmak yerine başlama felcini 2 dakikalık mikro adımlarla kıran,
+            düşük enerjili günlere uyum sağlayan ve verilerini kendi cihazında tutan sade bir DEHB destek uygulamasıdır.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-amber" data-link="webapp" href="./app/index.html">🌐 Web Sürümünü Hemen Aç</a>
+            <a class="btn btn-primary" href="#indir">⬇ Windows, Android &amp; iPhone İndir</a>
+            <a class="btn btn-outline" href="#dehb-nedir">DEHB Nedir?</a>
+          </div>
+
+          <div class="hero-trust">
+            <span>✓ Ücretsiz ve reklamsız</span>
+            <span>✓ İnternetsiz çalışır</span>
+            <span>✓ Veriler cihazında kalır</span>
+          </div>
+        </div>
+
+        <!-- Visual App Preview -->
+        <div class="hero-preview" aria-label="MİRA arayüz önizlemesi">
+          <div class="mock-shell">
+            <div class="mock-top">
+              <span>MİRA · Bugün</span>
+              <span class="mock-pill">🔋 Düşük Pil Hazır</span>
+            </div>
+            <div class="mock-amber">
+              <div class="mock-amber-kicker">SIRADAKİ KÜÇÜK ADIM · 15 DK</div>
+              <div class="mock-amber-title">Tek işle başla, bütün günü taşıma</div>
+              <div class="mock-amber-step">1. İlgili dosyayı sadece aç — henüz yazmak zorunda değilsin.</div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-mini mock-blue">🎯 Tek Kart Odak<br /><span style="font-weight:500;opacity:0.8;">Eriyen görsel sayaç + ses</span></div>
+              <div class="mock-mini mock-pink">💧 Öz Bakım<br /><span style="font-weight:500;opacity:0.8;">Su, yemek, uyku, ilaç</span></div>
+            </div>
+            <div class="mock-foot">
+              <strong>✨ Temiz Sayfa:</strong> Biriken görevler silinmez; suçluluk yaratmadan Bekleme Odasına alınır.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD & ACCESS SECTION -->
+    <section class="section section-alt" id="indir">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">İndirme ve Erişim</div>
+          <h2>İster bilgisayarına veya Android telefonuna kur, ister doğrudan tarayıcıda kullan.</h2>
+          <p>
+            Bilgisayar ve Android kurulum dosyaları GitHub üzerinden güvenle dağıtılır. Kurulum yapmak istemiyorsan
+            Web Sürümü tek tıkla tarayıcında açılır ve internetsiz çalışır.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <!-- Windows PC -->
+          <article class="dl-card">
+            <div class="dl-top">
+              <div class="dl-icon" aria-hidden="true">💻</div>
+              <span class="status-badge">GitHub İndirme</span>
+            </div>
+            <h3>Bilgisayar (Windows)</h3>
+            <p class="dl-desc">
+              Masaüstüne tek tıkla kur (Python gerekmez). Yerel SQLite veritabanı ve tek hesapla Web, Android ve iPhone ile otomatik bulut eşitleme desteği sunar.
+            </p>
+            <div class="dl-meta">Windows 10 / 11 · GitHub üzerinden indir</div>
+            <a class="btn btn-primary btn-full" data-link="windows" href="https://github.com" target="_blank" rel="noopener noreferrer">
+              ⬇ Windows İçin İndir (.exe)
+            </a>
+          </article>
+
+          <!-- Android -->
+          <article class="dl-card">
+            <div class="dl-top">
+              <div class="dl-icon" aria-hidden="true">🤖</div>
+              <span class="status-badge">GitHub İndirme</span>
+            </div>
+            <h3>Android Uygulaması</h3>
+            <p class="dl-desc">
+              Kalıcı imzalı APK (güncellemeler veri silmeden üstüne kurulur). Çevrimdışı kullanım, bulut eşitleme, widget, rutin/ilaç alarmları, Dijital Sağlık ve Health Connect desteği.
+            </p>
+            <div class="dl-meta">Android 8.0+ (APK) · GitHub üzerinden indir</div>
+            <a class="btn btn-primary btn-full" data-link="android" href="https://github.com" target="_blank" rel="noopener noreferrer">
+              ⬇ Android İçin İndir (.apk)
+            </a>
+          </article>
+
+          <!-- iPhone (Direct .ipa download from GitHub Releases + honest sideload note) -->
+          <article class="dl-card">
+            <div class="dl-top">
+              <div class="dl-icon" aria-hidden="true">📱</div>
+              <span class="status-badge">GitHub İndirme</span>
+            </div>
+            <h3>iPhone (iOS)</h3>
+            <p class="dl-desc">
+              GitHub Actions ile derlenen iPhone uygulaması (<code>MIRA-iPhone.ipa</code>). Apple Sağlık ve Screen Time destekli yerel Swift paketi.
+            </p>
+            <div class="dl-meta">iOS 16+ (.ipa) · GitHub üzerinden doğrudan indir</div>
+            <a class="btn btn-primary btn-full" data-link="ios" href="https://github.com" target="_blank" rel="noopener noreferrer">
+              ⬇ iPhone İçin İndir (.ipa)
+            </a>
+            <div class="ios-warning">
+              Apple kısıtı gereği .ipa doğrudan telefonda açılmaz; AltStore / Sideloadly ile kurulur. Kurulumsuz kullanım için Web Sürümü → Safari → Ana Ekrana Ekle.
+            </div>
+          </article>
+
+          <!-- Live Web Version -->
+          <article class="dl-card featured">
+            <div class="dl-top">
+              <div class="dl-icon" aria-hidden="true">🌐</div>
+              <span class="status-badge">Anında Kullan</span>
+            </div>
+            <h3>Web Sürümü</h3>
+            <p class="dl-desc">
+              iPhone ve tüm cihazlarda kurulumsuz hemen aç (Safari → Ana Ekrana Ekle). Aynı hesapla giriş yapınca PC ve Android ile otomatik eşitlenir.
+            </p>
+            <div class="dl-meta">Tüm cihazlar · Çevrimdışı PWA destekli</div>
+            <a class="btn btn-amber btn-full" data-link="webapp" href="./app/index.html">
+              Web Sürümünü Aç →
+            </a>
+          </article>
+        </div>
+
+        <div class="github-note-bar">
+          <span id="githubStatusNote">
+            <strong>Otomatik Bağlantı:</strong> Bu depo GitHub Pages'te yayınlandığında Windows (<code>.exe</code>), Android (<code>.apk</code>) ve iPhone (<code>.ipa</code>) butonları otomatik olarak GitHub Releases doğrudan indirme dosyalarına bağlanır.
+          </span>
+          <a class="btn btn-outline btn-sm" data-link="github" href="https://github.com" target="_blank" rel="noopener noreferrer">
+            GitHub'a Git ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PURPOSE OF MIRA -->
+    <section class="section" id="amac">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Uygulamanın Amacı</div>
+          <h2>MİRA neden var ve sıradan yapılacaklar listelerinden farkı ne?</h2>
+          <p>
+            Klasik planlayıcılar yüksek disiplin ve kesintisiz enerji varsayar; tek bir gün aksadığında ekranı kırmızı gecikmiş
+            uyarılarla doldurup kişiyi uygulamadan soğutur. MİRA'nın amacı seni "daha çok zorlamak" değil,
+            <strong>başlama sürtünmesini düşürmek</strong> ve zor günlerde de devam edebilmeni sağlamaktır.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">🧩</span>
+            <h3>2 Dakikalık Başlangıç Eşiği</h3>
+            <p>
+              Dağınık yazdığın veya sesle söylediğin işleri otomatik olarak 3 küçük, tiklenebilir mikro adıma böler.
+              Bütün işi bitirme baskısı yerine sadece ilk temas hedeflenir.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">🔋</span>
+            <h3>Düşük Pil Modu ve Temiz Sayfa</h3>
+            <p>
+              Enerjin dipte olduğunda ağır işleri geçici gizler. Biriken görevleri silmeden <em>Bekleme Odasına</em> alarak
+              suçluluk duvarı yerine temiz bir başlangıç sunar.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">⏳</span>
+            <h3>Eriyen Sayaç ve Tek Kart Odağı</h3>
+            <p>
+              Zaman körlüğüne karşı kalan süreyi görsel olarak eriten halka sayaç, dikkat dağıtan her şeyi gizleyen Tek Kart Modu,
+              çevrimdışı odak sesleri ve nazik kopma dürtmeleri içerir.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">🧭</span>
+            <h3>Anlık Hızlı Destek</h3>
+            <p>
+              "Başlayamıyorum", "Bunalmışım", "Dağıldım" veya "Çöküş" anlarında uzun metinler yerine kendi kişisel kurallarına
+              ve öz bakım durumuna göre tek bir somut adım önerir.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">🌿</span>
+            <h3>Yargısız Dijital ve Beden Dengesi</h3>
+            <p>
+              Su, yemek, uyku ve reçetelediğin ilaç hatırlatıcılarını tek yerde toplar; mobil sürümde uygulama süreleri ve
+              akıllı saat uyku/hareket sinyallerini suçlamadan günlük tempoya uyarlar.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">🔐</span>
+            <h3>Verin Sende Kalır</h3>
+            <p>
+              DSÖ ASRS-v1.1 &amp; SNAP-IV tarama testleri, 1902–2026 bilimsel makale arşivi, Twitter tarzı DEHB topluluğu, kullanıcı forumları ve özel mesajlaşma (DM) 4 platformun tamamında hazırdır. Zorunlu üyelik yoktur; istersen tek hesapla giriş yapıp
+              Row Level Security korumalı bulut eşitlemeyle 4 cihazında otomatik senkronize edebilirsin.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILT BY AN INDIVIDUAL WITH ADHD -->
+    <section class="section" id="gelistirici" style="padding-top:10px;">
+      <div class="container">
+        <div class="story-card">
+          <div>
+            <span class="story-badge">Geliştirici Notu · Birebir Deneyimden</span>
+            <h2>DEHB'li bir birey tarafından, bizzat bu zorlukları yaşayarak geliştirildi.</h2>
+            <p>
+              MİRA, dışarıdan teori okuyup "keşke daha düzenli olsanız" diyen bir yaklaşımın ürünü değil;
+              yapması gereken işi bildiği hâlde ekrana dakikalarca kilitlenip başlayamayan, onlarca üretkenlik uygulamasını
+              indirip 3 gün sonra kırmızı gecikmiş bildirimler yüzünden kapatan <strong>DEHB'li bir bireyin</strong> kendi
+              gerçek ihtiyacından doğdu.
+            </p>
+            <p>
+              Bu yüzden MİRA'da seri bozuldu diye cezalandıran rozetler, boş motivasyon sloganları veya karmaşık ayar ekranları yok.
+              Bunun yerine "bugün enerjim yok", "yine daldım", "liste çok birikti" dediğinde seni yargılamadan tekrar akışa alan
+              araçlar var.
+            </p>
+          </div>
+
+          <div class="story-pillars">
+            <div class="story-pillar">
+              <strong>Neden farklı?</strong>
+              İradeyi zorlayan değil, DEHB beyninin çalışma biçimine uyumlanan bir arayüz.
+            </div>
+            <div class="story-pillar">
+              <strong>Gerçekçi dil</strong>
+              "Sen yaparsın!" gibi boş cümleler yerine: "Sadece dosyayı aç, 2 dakika bak, istersen dur."
+            </div>
+            <div class="story-pillar">
+              <strong>Açık ve şeffaf</strong>
+              Kişisel verilerini toplamayan, çevrimdışı çalışabilen ve topluluk geri bildirimiyle büyüyen bir yapı.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILED ADHD INFORMATION SECTION -->
+    <section class="section section-alt" id="dehb-nedir">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Bilgilendirme Rehberi</div>
+          <h2>DEHB (ADHD) Nedir?</h2>
+          <p>
+            DEHB (Dikkat Eksikliği ve Hiperaktivite Bozukluğu / ADHD), tembellik, şımarıklık veya irade zayıflığı değildir;
+            beynin planlama, başlatma, odak yönlendirme ve dürtü frenleme sistemlerini etkileyen <strong>nörogelişimsel bir farklılıktır</strong>.
+          </p>
+        </div>
+
+        <div class="adhd-intro-box">
+          <h3>Bilimsel Temeli: Neden "bilmek" ile "yapabilmek" arasında boşluk oluşur?</h3>
+          <p>
+            DEHB'de temel mesele bilgi ya da zekâ eksikliği değil, beynin özellikle <strong>prefrontal korteks</strong> ve
+            <strong>dopamin / noradrenalin</strong> ödül-motivasyon düzenleme ağlarındaki çalışma farkıdır. Bu ağlar
+            <strong>yürütücü işlevler</strong> (executive functions) dediğimiz; bir işe başlama, öncelik belirleme, zamanı
+            hissetme, dikkati sıkıcı bir işte tutma ve duyguları dengeleme becerilerini yönetir.
+          </p>
+          <p>
+            Bu nedenle DEHB'li bir kişi ilgisini çeken bir konuda saatlerce kesintisiz çalışabilirken (<em>hiperodak</em>),
+            aslında 5 dakikalık sıradan bir e-postayı veya ev işini başlatmakta fiziksel bir duvara çarpmış gibi zorlanabilir.
+            DEHB çocuklukta başlar ancak yalnızca çocuklara özgü değildir; yetişkinlikte çoğu zaman dışsal hareketlilik azalır,
+            yerini içsel huzursuzluk, zihinsel dağınıklık ve planlama yükü alır.
+          </p>
+        </div>
+
+        <!-- Interactive 3 Presentations -->
+        <h3 style="font-size:19px;font-weight:800;margin-bottom:12px;">DEHB'nin 3 Temel Görünümü</h3>
+        <div class="tabs-bar" role="tablist" aria-label="DEHB görünümleri">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-adhd-tab="inattentive">
+            1. Dikkat Eksikliği Ağırlıklı
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-adhd-tab="hyperactive">
+            2. Hiperaktivite / Dürtüsellik Ağırlıklı
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-adhd-tab="combined">
+            3. Bileşik Görünüm
+          </button>
+        </div>
+
+        <div class="tab-panel active" data-adhd-panel="inattentive">
+          <h4>Dikkat Eksikliği Ağırlıklı Görünüm</h4>
+          <p>
+            Dışarıdan "sakin" veya "dalgın" göründüğü için özellikle okul çağında ve yetişkinlikte en sık gözden kaçan türdür.
+            Sorun dikkatin hiç olmaması değil, dikkatin yönünü ve süresini tutarlı biçimde yönetememektir.
+          </p>
+          <ul class="bullet-grid">
+            <li>Önemli olduğunu bildiği işlere bir türlü başlayamama ve son dakikaya bırakma</li>
+            <li>Okurken veya dinlerken zihnin başka düşüncelere kayması, aynı satırı tekrar okuma</li>
+            <li>Eşyaları, randevuları veya birkaç dakika önce aklından geçenleri unutma</li>
+            <li>Çok adımlı görevlerde organize olmakta zorlanma ve işleri yarım bırakma</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" data-adhd-panel="hyperactive">
+          <h4>Hiperaktivite ve Dürtüsellik Ağırlıklı Görünüm</h4>
+          <p>
+            Çocuklarda yerinde duramama şeklinde görünürken yetişkinlerde çoğu zaman <strong>içsel motor çalışıyormuş gibi</strong>
+            sürekli huzursuzluk, hızlanan düşünceler ve bekleme tahammülsüzlüğü olarak yaşanır.
+          </p>
+          <ul class="bullet-grid">
+            <li>Sıra beklerken, uzun toplantılarda veya yavaş ilerleyen konuşmalarda yoğun gerginlik</li>
+            <li>Düşünmeden araya girme, ani harcama veya hızlı karar alma eğilimi</li>
+            <li>Aynı anda birçok yeni fikir ve proje başlatıp hızla başka bir şeye geçme</li>
+            <li>Dinlenirken bile zihnin susmaması, bacak sallama veya ellerle sürekli bir şeyle oynama</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" data-adhd-panel="combined">
+          <h4>Bileşik Görünüm</h4>
+          <p>
+            Hem dikkat düzenleme hem de dürtüsellik / içsel hareketlilik özelliklerinin birlikte görüldüğü en yaygın klinik görünümdür.
+            Gün içinde enerji ve odak seviyesi belirgin dalgalanmalar gösterebilir.
+          </p>
+          <ul class="bullet-grid">
+            <li>Bir yandan başlayamama ve dağınıklık, diğer yandan ani hızlanma ve aşırı fikir akışı</li>
+            <li>Yüksek motivasyon dönemleriyle ani zihinsel tükenme (çöküş) arasında geçişler</li>
+            <li>Zaman tahmininde zorlanma ve planların sık sık taşması</li>
+            <li>Hem dikkat dağılması hem de dürtüsel tepki sonrası pişmanlık döngüsü</li>
+          </ul>
+        </div>
+
+        <!-- 6 Core Everyday Mechanisms -->
+        <h3 style="font-size:19px;font-weight:800;margin:28px 0 14px;">Günlük Hayatta En Sık Yaşanan 6 DEHB Mekanizması</h3>
+        <div class="cards-3">
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">🧱</span>
+            <h3>Yürütücü İşlev Felci</h3>
+            <p>
+              Yapman gereken işi bilip istemene rağmen ilk hareketi başlatamama hâli. Görev gözde büyüdükçe beyin kilitlenir;
+              bunu kırmanın yolu görevi 2 dakikalık fiziksel bir harekete küçültmektir.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">⏱️</span>
+            <h3>Zaman Körlüğü</h3>
+            <p>
+              Zihnin zamanı "şimdi" ve "şimdi değil" olarak ikiye ayırması. 10 dakikalık iş 1 saat gibi hissedilebilir veya
+              5 dakika sandığın mola 1 saate uzayabilir. Görsel sayaçlar zamanı somutlaştırır.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">🧲</span>
+            <h3>Hiperodak ve Geçiş Zorluğu</h3>
+            <p>
+              İlgi çekici bir konuda saatlerce su, yemek ve saati unutarak dalıp gitme; buna karşılık bir işten diğerine
+              geçerken zihnin "vites değiştirmekte" zorlanması.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">📝</span>
+            <h3>Çalışma Belleği Yükü</h3>
+            <p>
+              Zihindeki geçici not defterinin çabuk dolması. Bir odaya neden girdiğini unutmak, aklına gelen fikri saniyeler
+              içinde kaybetmek — bu yüzden akılda tutmak yerine tek yere dışsallaştırmak kritiktir.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">🌊</span>
+            <h3>Duyusal ve Bilişsel Aşırı Yük</h3>
+            <p>
+              Gürültü, çok sayıda açık sekme, art arda gelen bildirimler ve karar kalabalığı hızla zihinsel taşmaya yol açar.
+              Uyaranı ve seçenek sayısını bire indirmek rahatlama sağlar.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">💬</span>
+            <h3>Duygusal Regülasyon ve Suçluluk</h3>
+            <p>
+              Eleştiriye, reddedilmeye veya başarısızlık hissine yoğun tepki verme; yarım kalan planlar yüzünden biriken
+              kronik suçluluk hissi. Yargısız sistemler bu döngüyü kırmaya yardımcı olur.
+            </p>
+          </div>
+        </div>
+
+        <!-- Myths vs Reality -->
+        <div class="myth-table-wrap">
+          <div class="myth-head">DEHB Hakkında Yaygın Yanlışlar ve Gerçekler</div>
+          <div class="myth-row">
+            <div class="myth-wrong"><strong>YANLIŞ</strong>"İstediği şeylere saatlerce odaklanabiliyor, demek ki DEHB değil."</div>
+            <div class="myth-right"><strong>GERÇEK</strong>DEHB dikkat yokluğu değil, dikkat düzenleme farkıdır. İlgi yüksek olduğunda hiperodak yaşanması DEHB'nin tipik bir parçasıdır.</div>
+          </div>
+          <div class="myth-row">
+            <div class="myth-wrong"><strong>YANLIŞ</strong>"Biraz irade gösterip ajanda tutsa her şey düzelir."</div>
+            <div class="myth-right"><strong>GERÇEK</strong>Standart ajandalar genellikle sürtünmesi yüksek olduğu için birkaç günde terk edilir. İrade baskısı yerine düşük eşikli, görsel ve esnek destek sistemleri işe yarar.</div>
+          </div>
+          <div class="myth-row">
+            <div class="myth-wrong"><strong>YANLIŞ</strong>"DEHB sadece çocuklarda olur, büyüyünce geçer."</div>
+            <div class="myth-right"><strong>GERÇEK</strong>Belirtiler yaşla birlikte şekil değiştirir; fiziksel hareketlilik azalsa da planlama, zaman yönetimi ve dikkat sürdürme zorlukları yetişkinlikte de devam edebilir.</div>
+          </div>
+          <div class="myth-row">
+            <div class="myth-wrong"><strong>YANLIŞ</strong>"DEHB'li kişi hep hiperaktif ve gürültülü olur."</div>
+            <div class="myth-right"><strong>GERÇEK</strong>Dikkat eksikliği ağırlıklı kişiler dışarıdan oldukça sakin ve sessiz görünebilir; yoğun hareketlilik çoğu zaman zihnin içinde yaşanır.</div>
+          </div>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Önemli Tıbbi Bilgilendirme:</strong> Bu sayfadaki açıklamalar ve MİRA uygulaması yalnızca genel bilgilendirme ve
+          günlük yaşamı kolaylaştıran planlama desteği amacı taşır. Klinik tanı koymaz, tıbbi veya psikolojik tedavinin ve ilaç
+          takibinin yerini tutmaz. DEHB şüphesi taşıyorsan veya belirtilerin günlük yaşamını belirgin şekilde zorlaştırıyorsa bir
+          psikiyatri uzmanına başvurman en doğru adımdır.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MİRA</strong> · DEHB'li bir birey tarafından geliştirildi · <span data-mira-version>v2.11.0</span>
+      </div>
+      <div class="footer-links">
+        <a data-link="webapp" href="./app/index.html">Web Sürümü</a>
+        <a data-link="windows" href="https://github.com" target="_blank" rel="noopener noreferrer">Windows (GitHub)</a>
+        <a data-link="android" href="https://github.com" target="_blank" rel="noopener noreferrer">Android (.apk)</a>
+        <a data-link="ios" href="https://github.com" target="_blank" rel="noopener noreferrer">iPhone (.ipa)</a>
+        <a href="./privacy.html">Gizlilik Politikası</a>
+        <a href="#destek" id="footerCreatorSupportLink">☕ Destek Ol</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site-config.js"></script>
+  <script src="./site.js"></script>
+  <script>window.MIRA_STATIC_WEB_MODE = true;</script>
+  <script src="./app/support-config.js"></script>
+  <script src="./app/creator_support.js"></script>
+  <script src="./app/i18n_data.js"></script>
+  <script src="./app/i18n.js"></script>
+</body>
+</html>

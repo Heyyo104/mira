@@ -1,0 +1,189 @@
+name: Build & Publish MİRA v2.11.0 (Windows + Android + iPhone)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Yayınlanacak sürüm etiketi (örn. v2.11.0)"
+        required: true
+        default: "v2.11.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inject Supabase Cloud Config
+        env:
+          MIRA_SUPABASE_URL: ${{ secrets.MIRA_SUPABASE_URL }}
+          MIRA_SUPABASE_ANON_KEY: ${{ secrets.MIRA_SUPABASE_ANON_KEY }}
+          MIRA_BUYMEACOFFEE_URL: ${{ secrets.MIRA_BUYMEACOFFEE_URL }}
+          MIRA_SUPPORT_SECONDARY_URL: ${{ secrets.MIRA_SUPPORT_SECONDARY_URL }}
+        run: python scripts/inject_cloud_config.py
+      - name: Run Backend & Cloud Sync Unit Tests
+        run: python -m unittest discover -s windows/backend/tests -v
+      - name: Install PyInstaller & Pillow
+        run: pip install pyinstaller pillow
+      - name: Build MIRA-Windows.exe
+        run: python windows/build_exe.py
+      - name: Upload Windows binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: mira-windows
+          path: windows/dist/MIRA-Windows.exe
+
+  build-android:
+    name: Build Android (.apk — Permanent Keystore)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Inject Supabase Cloud Config
+        env:
+          MIRA_SUPABASE_URL: ${{ secrets.MIRA_SUPABASE_URL }}
+          MIRA_SUPABASE_ANON_KEY: ${{ secrets.MIRA_SUPABASE_ANON_KEY }}
+          MIRA_BUYMEACOFFEE_URL: ${{ secrets.MIRA_BUYMEACOFFEE_URL }}
+          MIRA_SUPPORT_SECONDARY_URL: ${{ secrets.MIRA_SUPPORT_SECONDARY_URL }}
+        run: python3 scripts/inject_cloud_config.py
+      - name: Decode & Verify Permanent Android Release Keystore
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASS" ]; then
+            echo "::error::Kalici Android imza anahtari Secrets eksik! ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS ve ANDROID_KEY_PASSWORD ekleyin (scripts/android_keystore_olustur.ps1)."
+            exit 1
+          fi
+          KS_FILE="$RUNNER_TEMP/mira-release.jks"
+          printf '%s' "$KS_B64" | tr -d '\r\n ' | base64 --decode > "$KS_FILE"
+          keytool -list -keystore "$KS_FILE" -storepass "$KS_PASS" -alias "$KEY_ALIAS" >/dev/null
+          echo "Kalici keystore dogrulandi. SHA-256 sertifika parmak izi:"
+          keytool -list -v -keystore "$KS_FILE" -storepass "$KS_PASS" -alias "$KEY_ALIAS" | grep "SHA256:" || true
+          echo "MIRA_KEYSTORE_PATH=$KS_FILE" >> $GITHUB_ENV
+          echo "MIRA_KEYSTORE_PASSWORD=$KS_PASS" >> $GITHUB_ENV
+          echo "MIRA_KEY_ALIAS=$KEY_ALIAS" >> $GITHUB_ENV
+          echo "MIRA_KEY_PASSWORD=$KEY_PASS" >> $GITHUB_ENV
+      - name: Build Signed Release APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+      - name: Verify Signed APK Certificate & Prepare MIRA-Android.apk
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk MIRA-Android.apk
+          keytool -printcert -jarfile MIRA-Android.apk | grep "SHA256:" || true
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mira-android
+          path: MIRA-Android.apk
+
+  build-ios:
+    name: Build iPhone (.ipa)
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Inject Supabase Cloud Config
+        env:
+          MIRA_SUPABASE_URL: ${{ secrets.MIRA_SUPABASE_URL }}
+          MIRA_SUPABASE_ANON_KEY: ${{ secrets.MIRA_SUPABASE_ANON_KEY }}
+          MIRA_BUYMEACOFFEE_URL: ${{ secrets.MIRA_BUYMEACOFFEE_URL }}
+          MIRA_SUPPORT_SECONDARY_URL: ${{ secrets.MIRA_SUPPORT_SECONDARY_URL }}
+        run: python3 scripts/inject_cloud_config.py
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode Project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Build MIRA.app (Release, iphoneos, unsigned for sideloading)
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project MIRA.xcodeproj \
+            -scheme MIRA \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            build
+      - name: Package MIRA-iPhone.ipa
+        working-directory: ios
+        run: |
+          rm -rf Payload ../MIRA-iPhone.ipa
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/MIRA.app Payload/
+          zip -r -y ../MIRA-iPhone.ipa Payload
+      - name: Upload iPhone IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: mira-ios
+          path: MIRA-iPhone.ipa
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-android, build-ios]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all platform binaries
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Generate SHA256 Checksums
+        working-directory: release-assets
+        run: |
+          ls -lh
+          sha256sum MIRA-Windows.exe MIRA-Android.apk MIRA-iPhone.ipa > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Determine Release Tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "name=${{ github.event.inputs.release_tag }}" >> $GITHUB_OUTPUT
+          else
+            echo "name=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+          fi
+      - name: Create / Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: "MİRA ${{ steps.tag.outputs.name }} — DEHB Testleri, Topluluk/Forum/DM & Bilimsel Makaleler"
+          make_latest: true
+          body: |
+            ## MİRA ${{ steps.tag.outputs.name }} Doğrudan İndirme Dosyaları
+
+            - **Windows (PC):** `MIRA-Windows.exe` — Kurulum veya Python gerekmez; çift tıklayıp çalıştırabilirsin. Aynı hesapla giriş yapınca Web/Android/iPhone ile otomatik eşitlenir.
+            - **Android:** `MIRA-Android.apk` — Kalıcı imza anahtarıyla imzalanmıştır; yeni güncellemeler yerel verini silmeden doğrudan üstüne kurulur.
+            - **Web & iPhone (PWA — Önerilen):** Web sitemizdeki **Web Sürümü** tuşundan kurulumsuz aç, iPhone'da *Safari → Paylaş → Ana Ekrana Ekle* ile kur.
+            - **iPhone (Sideload `.ipa`):** `MIRA-iPhone.ipa` — İmzasız Swift paketidir; AltStore / Sideloadly ile kurulabilir.
+            - **Doğrulama:** `SHA256SUMS.txt`
+          files: |
+            release-assets/MIRA-Windows.exe
+            release-assets/MIRA-Android.apk
+            release-assets/MIRA-iPhone.ipa
+            release-assets/SHA256SUMS.txt

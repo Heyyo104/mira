@@ -25,6 +25,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Run Backend & Cloud Sync Unit Tests
+        run: python -m unittest discover -s windows/backend/tests -v
       - name: Inject Supabase Cloud Config
         env:
           MIRA_SUPABASE_URL: ${{ secrets.MIRA_SUPABASE_URL }}
@@ -32,8 +34,6 @@ jobs:
           MIRA_BUYMEACOFFEE_URL: ${{ secrets.MIRA_BUYMEACOFFEE_URL }}
           MIRA_SUPPORT_SECONDARY_URL: ${{ secrets.MIRA_SUPPORT_SECONDARY_URL }}
         run: python scripts/inject_cloud_config.py
-      - name: Run Backend & Cloud Sync Unit Tests
-        run: python -m unittest discover -s windows/backend/tests -v
       - name: Install PyInstaller & Pillow
         run: pip install pyinstaller pillow
       - name: Build MIRA-Windows.exe

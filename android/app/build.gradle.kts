@@ -35,7 +35,7 @@ gradle.taskGraph.whenReady {
 
 android {
     namespace = "com.mira.adhd"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.mira.adhd"
